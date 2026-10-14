@@ -1,0 +1,19 @@
+.mainLayout {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.sidebarContainer {
+  width: 250px;
+
+}
+
+.outletContainer {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+
+}

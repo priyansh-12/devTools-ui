@@ -5,7 +5,7 @@
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color:rgb(212, 235, 244)
+    background-color:rgb(157, 188, 209)
 }
 
 .signUpForm{
@@ -23,11 +23,13 @@
 .describeDiv {
   display: flex;
   flex-direction: column;
-    background-color:#1C8FBD;
+    background-color:#ADD8E6;
   width: 100%;
   max-width: 500px;
   padding: 30px;
   box-sizing: border-box;
+  border-color: rgb(0, 0, 0);
+  border-width:3px;
   height: 30.6em;
 }
 

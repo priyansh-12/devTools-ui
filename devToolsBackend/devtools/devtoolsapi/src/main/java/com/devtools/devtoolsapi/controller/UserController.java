@@ -1,19 +1,22 @@
 package com.devtools.devtoolsapi.controller;
 
+import com.devtools.devtoolsapi.model.Users;
+import com.devtools.devtoolsapi.wrapper.UserCreateWrapper;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
 
 import com.devtools.devtoolsapi.wrapper.AuthenticateWrapper;
 
-@RestController
 @RequestMapping("/users")
 @CrossOrigin(origins = "*")
 public interface UserController {
 
 	
-	@PostMapping("authenticate-user")
-	public String authenticateUser(AuthenticateWrapper authenticateWrapper) ;
+	@PostMapping(value = "authenticate-user" , produces =  MediaType.APPLICATION_JSON_VALUE)
+	public Users authenticateUser(@RequestBody AuthenticateWrapper authenticateWrapper) ;
+
+	@PostMapping(path = "create-user")
+	public String createUser(UserCreateWrapper userCreateWrapper);
 }
