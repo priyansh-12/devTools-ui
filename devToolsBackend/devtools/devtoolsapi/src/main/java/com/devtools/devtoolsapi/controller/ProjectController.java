@@ -13,9 +13,9 @@ public interface ProjectController
 {
 
     @PostMapping(value = "initiate-project" , produces =  MediaType.APPLICATION_JSON_VALUE)
-   public String initiateProject(ProjectCreateWrapper projectCreateWrapper);
+   public String initiateProject(@RequestBody  ProjectCreateWrapper projectCreateWrapper);
 
-    @GetMapping(value="get-projects--by-userId",produces =MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value="get-projects-by-userId",produces =MediaType.APPLICATION_JSON_VALUE)
     List<ProjectListDto> getProjectByUserId(@RequestParam("userId") Integer userId);
 }
 

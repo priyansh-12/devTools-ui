@@ -5,6 +5,7 @@ import com.devtools.devtoolsapi.wrapper.ProjectListDto;
 import com.devtools.devtoolsservice.exception.BusinessException;
 import com.devtools.devtoolsapi.model.Project;
 import com.devtools.devtoolsapi.model.Users;
+import com.devtools.devtoolsservice.helpers.ProjectHelper;
 import com.devtools.devtoolsservice.repository.ProjectRepository;
 import com.devtools.devtoolsservice.service.ProjectService;
 import com.devtools.devtoolsservice.service.UserService;
@@ -29,16 +30,16 @@ public class ProjectServiceImpl implements ProjectService {
     @Autowired
     private ProjectRepository projectRepository;
 
+    @Autowired
+    ProjectHelper projectHelper;
+
     @Override
     public String initateProject(ProjectCreateWrapper projectCreateWrapper){
-        log.info("Inside method initiate Project");
+        log.info("Inside method initiate Project ");
         try{
              Users user =  getUser(projectCreateWrapper.getUser());
-            Project project = new Project();
-            project.setUser(user);
-            project.setProjectName(projectCreateWrapper.getProjectName());
-            project.setDescription(projectCreateWrapper.getDescription());
-
+            Project project = projectHelper.createProjectObject(user,projectCreateWrapper);
+            log.info("Project Object Created now going to save that");
             projectRepository.save(project);
     return "Success";
         }catch(BusinessException be){

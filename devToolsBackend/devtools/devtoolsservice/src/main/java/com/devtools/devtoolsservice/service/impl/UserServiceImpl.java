@@ -28,7 +28,7 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public Users authenticateUser(AuthenticateWrapper authenticateuser)
 	{
-		log.info("Inside method for authenticating the User");
+		log.info("Inside method for authenticating the User :{} ",authenticateuser.getEmail());
 		Users users = userRepository.findByPasswordAndEmail(authenticateuser.getPassword(),authenticateuser.getEmail());
 		if(users == null) {
 			log.error("Received null from given Email and password");
@@ -61,6 +61,7 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public Users findById(Integer userId){
+		log.info("Inside Find By Id Method for finding the user with Id :{} ",userId);
 		return userRepository.findUsersById(userId);
 	}
 

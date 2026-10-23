@@ -1,0 +1,49 @@
+
+.statsContainer {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.projectCounts,
+.apiRunners,
+.notes {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  flex: 1;
+  min-width: 180px;
+}
+
+.iconDiv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #6c63ff;
+}
+
+.textDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.statValue {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  font-style: bold;
+  color: #333;
+}
+
+.statTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #777;
+}

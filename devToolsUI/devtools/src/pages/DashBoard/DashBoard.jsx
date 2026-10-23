@@ -5,25 +5,27 @@ import StatContainer from "./StatContainer";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import CreateProjectForm from "./CreateProjectForm";
 import ProjectList from "./ProjectList";
+import CreateProjectButton from "./CreateProjectButton";
 
 const DashBoard = () => {
 
     const { user } = useContext(AuthContext);
     const [showForm ,setShowForm] = useState(false);
-
+    const[refreshed,setRefreshed] = useState(false);
     return (
 <>
-        <h1 className={styles.welcomeBackTxt}>Welcome Back, Priyansh</h1>
+        <div className={styles.headerDiv}>
+                    <div> <h1 className={styles.welcomeBackTxt}>Welcome Back, Priyansh</h1></div>
+
+        <CreateProjectButton setShowForm={setShowForm}/>
+        </div>
        <StatContainer />
        <h2 className={styles.yourProjects}>Your Projects</h2>
-     <button  type="button"  className= {styles.createButton} onClick={() => setShowForm(true)}>
-         <span className="plus-icon">+</span>
-  <span>Create Project</span>
-      
-        </button>
-    
-       {showForm && <CreateProjectForm setShowForm={setShowForm} user={user} />}
-       <ProjectList user={user} />  
+        
+        
+       {showForm && <CreateProjectForm setShowForm={setShowForm} user={user} setRefreshed={setRefreshed}/>}
+       <ProjectList user={user} refreshed={refreshed}/> 
+     
   </>
     );
 }

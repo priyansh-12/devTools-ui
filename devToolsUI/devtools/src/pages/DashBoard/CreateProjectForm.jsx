@@ -1,37 +1,59 @@
 import { useRef } from 'react';
-import styles from './form.module.css'
+import styles from './form.module.css';
+import { useNavigate } from "react-router-dom";
 
-const CreateProjectForm = ({ setShowForm,user }) =>{
+const CreateProjectForm = ({ setShowForm,user,setRefreshed }) =>{
 
   const projectName  = useRef(null);
     const projectDescription  = useRef(null);
+const navigate = useNavigate();
 
-    const createProject = ()=>{
-        console.log("Inside method create project :{} :{} :{} ",projectName.current.value,projectDescription.current.value,user.id);
+const createProject = async (e) => {
+    e.preventDefault();
 
-        const projectCreateResponse = fetch("http://localhost:8082/projects/initiate-project",{
-          
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-            projectName: projectName.current.value,
-            description: projectDescription.current.value,
-            user:user.id
-        })
-      
-      }   );
+    try {
+        console.log(
+            "Inside method create project:",
+            projectName.current.value,
+            projectDescription.current.value,
+            user.id
+        );
 
-      if(projectCreateResponse.ok || projectCreateResponse.status === 200){
-        console.log("Project Created Successfully");
-        setShowForm(false);
-      }else{
-        console.log("Project Creation Failed");
-      }
+        const projectCreateResponse = await fetch(
+            "http://localhost:8082/projects/initiate-project",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    projectName: projectName.current.value,
+                    description: projectDescription.current.value,
+                    user: user.id,
+                }),
+            }
+        );
 
+        console.log("Response received:", projectCreateResponse);
 
+        // Read the response body
+        const responseData = await projectCreateResponse.text();
+
+        console.log("Response Data:", responseData);
+
+        if (projectCreateResponse.ok && responseData.trim() === "Success") {
+            console.log("Project Created Successfully");
+            setShowForm(false);
+            console.log("now going to Dashboard");
+            navigate("/dashboard");
+        } else {
+            console.log("Project Creation Failed:", responseData);
+        }
+setRefreshed(true);
+    } catch (error) {
+        console.error("Error creating project:", error);
     }
+};
 
     return(
         <>
