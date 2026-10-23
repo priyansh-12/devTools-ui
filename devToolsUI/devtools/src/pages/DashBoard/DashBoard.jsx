@@ -5,7 +5,8 @@ import StatContainer from "./StatContainer";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import CreateProjectForm from "./CreateProjectForm";
 import ProjectList from "./ProjectList";
-import CreateProjectButton from "./CreateProjectButton";
+
+import ProjectHeadingAndButton from "./ProjectHeadingAndButton";
 
 const DashBoard = () => {
 
@@ -14,15 +15,14 @@ const DashBoard = () => {
     const[refreshed,setRefreshed] = useState(false);
     return (
 <>
-        <div className={styles.headerDiv}>
-                    <div> <h1 className={styles.welcomeBackTxt}>Welcome Back, Priyansh</h1></div>
 
-        <CreateProjectButton setShowForm={setShowForm}/>
-        </div>
+                    <div className={styles.welcomeBackTxtDiv}> <h1 className={styles.welcomeBackTxt}>Welcome Back, Priyansh</h1></div>
+
        <StatContainer />
-       <h2 className={styles.yourProjects}>Your Projects</h2>
-        
-        
+     
+
+     <ProjectHeadingAndButton setShowForm={setShowForm} />
+
        {showForm && <CreateProjectForm setShowForm={setShowForm} user={user} setRefreshed={setRefreshed}/>}
        <ProjectList user={user} refreshed={refreshed}/> 
      

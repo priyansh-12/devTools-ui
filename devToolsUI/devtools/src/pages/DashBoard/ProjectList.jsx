@@ -12,7 +12,7 @@ const ProjectList = ({user,refreshed}) => {
     const fetchProjects = async () => {
         try {
             const response = await fetch(
-                `http://localhost:8082/projects/get-projects--by-userId?userId=${user.id}`,
+                `http://localhost:8082/projects/get-projects-by-userId?userId=${user.id}`,
                 {
                     method: "GET",
                 }
