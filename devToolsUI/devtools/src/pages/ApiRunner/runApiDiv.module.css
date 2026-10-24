@@ -1,0 +1,54 @@
+.outerDiv{
+   display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 3px;
+
+}
+
+.runApiTxt{
+ color: #1e293b;
+  font-size: 26px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+.btnlight {
+    margin-left: 30px;
+    color: #000;
+    background-color: #f8f9fa;
+    border-style :solid;
+    border-color: #868181;
+    border-width: 1px;
+    border-radius: 0.8em;
+    font-size: 1.1em;
+    font-weight: 400;
+    line-height: 1.5;
+    height: 4em;
+    width: 10em;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out,
+                border-color 0.15s ease-in-out;
+}
+
+.btnlight:hover {
+    background-color: #e2e6ea;
+    border-color: #f9f9f9;
+}
+
+.btnlight:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(211, 212, 213, 0.5);
+}
+
+.btnlight:active {
+    background-color: #dae0e5;
+    border-color: #d3d9df;
+}
