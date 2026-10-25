@@ -11,8 +11,8 @@ const RunApiDiv = () =>{
             </div>
 
             <div className="button-container">
-               <button type="button" className={styles.btnlight}>  <GiPlayButton /> Run Bulk</button>
-            
+               
+            <button className="btn" id="run"><svg class="i"><use href="#play"></use></svg>Run bulk</button>
             </div>
 
         </div>

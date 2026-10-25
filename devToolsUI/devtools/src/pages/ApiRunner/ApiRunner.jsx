@@ -1,3 +1,4 @@
+import ApiRunnerForm from "./ApiRunnerForm";
 import RunApiDiv from "./RunApiDiv";
 
 const ApiRunner = () =>{
@@ -5,6 +6,7 @@ const ApiRunner = () =>{
         return(
         <> 
             <RunApiDiv/>
+            <ApiRunnerForm/>
         </>   
             
         );

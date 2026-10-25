@@ -36,7 +36,7 @@ const SignInForm=() =>{
       // Store the user data in AuthContext
       login(userData);
 
-    navigate("/dashboard");
+    navigate("/apirunner");
   });
 
             
