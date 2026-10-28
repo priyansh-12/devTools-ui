@@ -15,28 +15,31 @@ const SideBar = () => {
    
     <ul className="nav nav-pills flex-column mb-auto">
       <li className="nav-item">
-        <a href="#" className="nav-link active" aria-current="page">
+        <NavLink to="/dashboard" className={({ isActive }) =>  `nav-link ${isActive ? "active" : "link-dark"}` }>
           <svg className="bi me-2" width="16" height="16"><use xlinkHref="#home"></use></svg>
         
             <LuLayoutDashboard />  <span>Dashboard</span>
-        
-        </a>
+        </NavLink>
+
       </li>
+
       <li>
-        <a href="#" className="nav-link link-dark">
+  <NavLink   to="/erdiagram" className={({ isActive }) =>  `nav-link ${isActive ? "active" : "link-dark"}` }>
           <svg className="bi me-2" width="16" height="16"><use xlinkHref="#speedometer2"></use></svg>
      
             <FaDatabase /> <span>ER Editor</span>
         
-        </a>
+    </NavLink>
       </li>
+
       <li>
-        <a href="#" className="nav-link link-dark">
+
+        <NavLink to="/apirunner" className={({ isActive }) =>  `nav-link ${isActive ? "active" : "link-dark"}` }>
           <svg className="bi me-2" width="16" height="16"><use xlinkHref="#table"></use></svg>
 
-            <MdOutlineDirectionsRun />API Runner
+            <MdOutlineDirectionsRun /><span>API Runner</span>
+    </NavLink>
 
-        </a>
       </li>
       <li>
         <a href="#" className="nav-link link-dark">
