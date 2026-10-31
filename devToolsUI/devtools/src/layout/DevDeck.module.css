@@ -1,0 +1,23 @@
+.logoContainer {
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+  margin: 10px;
+  margin-left: 26px;
+  margin-top: 30px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(25, 85, 135);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  padding: 0;
+}
+
+.logoIcon {
+  font-size: 23px;
+}

@@ -3,17 +3,66 @@
   width: 100%;
   display: flex;
   flex-direction: row;
+ margin: 0;
+  padding: 0; 
   gap: 20px;
 }
 
 .sidebarContainer {
   width: 250px;
-
+  display: flex;
+  flex-direction: column;
+  margin-left: 0%;
+  margin: 0;
+    background: var(--card);
+ 
+  min-height: 100vh;
 }
+ 
 
+.side {
+    background: var(--card);
+    background-color: antiquewhite;
+    border-right: 1px solid var(--line);
+    padding: 22px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+        color-scheme: dark;
+    color: var(--ink);
+    font-family: "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    box-sizing: border-box;
+    background: var(--card);
+    border-right: 1px solid var(--line);
+    padding: 22px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+margin: 0;
+  padding: 0;
+}
 .outletContainer {
   flex: 1;
   min-width: 0;
   padding: 20px;
+margin: 0;
+  padding: 0;
+}
 
+.navlink {
+  color: white !important;
+}
+
+.navlink span {
+  color: white !important; 
+}
+
+.sideBar{
+    padding: 15px;
 }

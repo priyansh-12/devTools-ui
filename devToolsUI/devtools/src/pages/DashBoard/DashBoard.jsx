@@ -5,7 +5,7 @@ import StatContainer from "./StatContainer";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import CreateProjectForm from "./CreateProjectForm";
 import { ProjectList as ProjectContextProvider } from '../../store/ProjectContext';
-
+import style from '../../layout/global.module.css'
 import ProjectHeadingAndButton from "./ProjectHeadingAndButton";
 
 import ProjectListsDiv from "./ProjectListsDiv";
@@ -19,7 +19,7 @@ const DashBoard = () => {
 
     return (
 <>
-
+<div className={style.backgroundDiv}>
       <div className={styles.welcomeBackTxtDiv}> <h1 className={styles.welcomeBackTxt}>Welcome Back, Priyansh</h1></div>
 
        <StatContainer />
@@ -29,7 +29,7 @@ const DashBoard = () => {
 
        {showForm && <CreateProjectForm setShowForm={setShowForm} user={user} setRefreshed={setRefreshed}/>}
        <ProjectListsDiv  /> 
-     
+     </div>
   </>
     );
 }
