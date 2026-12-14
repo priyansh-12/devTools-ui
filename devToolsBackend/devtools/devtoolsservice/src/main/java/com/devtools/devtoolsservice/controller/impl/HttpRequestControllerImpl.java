@@ -18,4 +18,9 @@ public class HttpRequestControllerImpl implements HttpRequestController {
     public HttpRequest createHttpRequest(HttpRequest httpRequest) {
         return httpRequestService.createHttpRequest(httpRequest);
     }
+
+    @Override
+    public String startApiExecution(Integer httpRequestId) {
+        return httpRequestService.startApiExecution(httpRequestId);
+    }
 }

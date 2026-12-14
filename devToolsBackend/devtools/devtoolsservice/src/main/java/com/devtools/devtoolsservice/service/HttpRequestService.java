@@ -7,4 +7,6 @@ import org.springframework.stereotype.Component;
 public interface HttpRequestService {
 
     public HttpRequest createHttpRequest(HttpRequest httpRequest);
+
+    public String startApiExecution(Integer httpRequestId);
 }

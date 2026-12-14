@@ -2,6 +2,10 @@ package com.devtools.devtoolsapi.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
+import java.util.HashMap;
+import java.util.Map;
 
 @Entity
 @Table(name = "HTTP_REQUEST")
@@ -37,5 +41,14 @@ public class HttpRequest {
     @Column(name ="HEADERS")
     private String headers;
 
+    @Column(name="IS_DELETED")
+    private Boolean isDeleted;
 
+    public Map<String,String> getHeaderMap(){
+        ObjectMapper mapper = new ObjectMapper();
+       return mapper.readValue(
+                this.headers,
+                new TypeReference<HashMap<String, String>>() {}
+        );
+    }
 }
