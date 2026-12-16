@@ -1,62 +1,56 @@
-import { useContext, useRef } from 'react';
+import { useContext, useRef, useState } from 'react';
 import { ProjectList } from '../../store/ProjectContext';
-import { apiUrl } from '../../api/client';
+import { apiUrl, readErrorMessage, NETWORK_ERROR_MESSAGE } from '../../api/client';
+import { useToast } from '../../components/Toast/toastContext';
 import styles from './form.module.css';
-import { useNavigate } from "react-router-dom";
 
-const CreateProjectForm = ({ setShowForm,user }) =>{
+const CreateProjectForm = ({ setShowForm, user }) => {
   const { getData } = useContext(ProjectList);
+  const toast = useToast();
+  const [submitting, setSubmitting] = useState(false);
 
-  const projectName  = useRef(null);
-    const projectDescription  = useRef(null);
-const navigate = useNavigate();
+  const projectName = useRef(null);
+  const projectDescription = useRef(null);
 
-const createProject = async (e) => {
+  const createProject = async (e) => {
     e.preventDefault();
+    const name = projectName.current.value.trim();
 
+    setSubmitting(true);
     try {
-        console.log(
-            "Inside method create project:",
-            projectName.current.value,
-            projectDescription.current.value,
-            user.id
-        );
+      const response = await fetch(apiUrl("/projects/initiate-project"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectName: name,
+          description: projectDescription.current.value.trim(),
+          user: user?.id,
+        }),
+      });
 
-        const projectCreateResponse = await fetch(
-            apiUrl("/projects/initiate-project"),
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    projectName: projectName.current.value,
-                    description: projectDescription.current.value,
-                    user: user.id,
-                }),
-            }
-        );
+      if (!response.ok) {
+        // e.g. BusinessException -> 500 {"exceptionMessage": "User Not Available"}
+        toast.error("Unable to save the project", await readErrorMessage(response));
+        return;
+      }
 
-        console.log("Response received:", projectCreateResponse);
+      // The backend answers 200 "Success" on success, or 200 with the error text otherwise.
+      const responseText = (await response.text()).trim();
+      if (responseText !== "Success") {
+        toast.error("Unable to save the project", responseText || "The server didn't confirm the save.");
+        return;
+      }
 
-        // Read the response body
-        const responseData = await projectCreateResponse.text();
-
-        console.log("Response Data:", responseData);
-
-        if (projectCreateResponse.ok && responseData.trim() === "Success") {
-            console.log("Project Created Successfully");
-            setShowForm(false);
-            await getData();
-            console.log("now going to Dashboard");
-            navigate("/dashboard");
-        } else {
-            console.log("Project Creation Failed:", responseData);
-        }
+      toast.success("Project created", name ? `"${name}" was added to your projects.` : undefined);
+      setShowForm(false);
+      await getData();
     } catch (error) {
-        console.error("Error creating project:", error);
+      console.error("Error creating project:", error);
+      toast.error("Unable to save the project", NETWORK_ERROR_MESSAGE);
+    } finally {
+      setSubmitting(false);
     }
-};
+  };
 
     return (
       <div className={styles.overlay} onClick={() => setShowForm(false)}>
@@ -92,8 +86,8 @@ const createProject = async (e) => {
               <button className="btn btn-ghost" type="button" onClick={() => setShowForm(false)}>
                 Cancel
               </button>
-              <button className="btn btn-primary" type="submit">
-                Create Project
+              <button className="btn btn-primary" type="submit" disabled={submitting}>
+                {submitting ? "Creating…" : "Create Project"}
               </button>
             </div>
           </form>

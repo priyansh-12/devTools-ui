@@ -10,6 +10,21 @@ Status legend: **Live** = UI calls it today · **Planned** = UI work not started
 
 ---
 
+## Errors
+
+The UI shows the backend's error message in a snackbar. It understands:
+
+- JSON with `exceptionMessage` (what `BusinessException` returns today), `message` or `error`:
+  ```json
+  { "errorCode": 500, "exceptionMessage": "User Not Available" }
+  ```
+- a plain-text body
+
+Use a non-2xx status for errors. `initiate-project` currently returns `200` with the error
+text instead of `Success`; the UI handles that too, but a 4xx/5xx status would be cleaner.
+
+---
+
 ## Users
 
 ### `POST /users/authenticate-user` — Live

@@ -3,16 +3,21 @@ import { LuRefreshCw } from "react-icons/lu";
 import CreateProjectButton from "./CreateProjectButton";
 import styles from "./dashboard.module.css";
 import { ProjectList } from "../../store/ProjectContext";
+import { useToast } from "../../components/Toast/toastContext";
 
 const ProjectHeadingAndButton = ({ setShowForm }) => {
   const { getData } = useContext(ProjectList);
   const [refreshing, setRefreshing] = useState(false);
+  const toast = useToast();
 
   // Re-fetch the logged-in user's projects from the backend.
   const refreshProjects = async () => {
     setRefreshing(true);
     try {
-      await getData();
+      const loaded = await getData();
+      if (loaded) {
+        toast.success("Projects refreshed");
+      }
     } finally {
       setRefreshing(false);
     }

@@ -1,52 +1,54 @@
 import { useNavigate } from "react-router-dom";
 import styles from "./signupform.module.css";
-import { useRef, useState } from "react";
-import { useContext } from "react";
+import { useContext, useRef, useState } from "react";
 import { AuthContext } from "../../store/AuthContext.jsx";
-import { apiUrl } from "../../api/client";
+import { apiUrl, readErrorMessage, NETWORK_ERROR_MESSAGE } from "../../api/client";
+import { useToast } from "../../components/Toast/toastContext";
 
-const SignInForm=() =>{
-      const email = useRef(null);
+const SignInForm = () => {
+  const email = useRef(null);
   const password = useRef(null);
   const navigate = useNavigate();
-    const { login } = useContext(AuthContext);
-    const [error, setError] = useState(false);
+  const { login } = useContext(AuthContext);
+  const toast = useToast();
+  // Message shown under the form when the backend rejects the credentials.
+  const [error, setError] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const authenticateUser = async (e) => {
     e.preventDefault();
-    setError(false);
+    setError(null);
+    setSubmitting(true);
 
-    console.log("Email:", email.current.value);
-
-       fetch(apiUrl("/users/authenticate-user"), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        },
+    try {
+      const response = await fetch(apiUrl("/users/authenticate-user"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            email: email.current.value,
-            password: password.current.value,
-        })}) .then(async (response) => {
-    if (!response.ok) {
-      setError(true);
-      throw new Error("Failed to fetch data");
-    }
+          email: email.current.value,
+          password: password.current.value,
+        }),
+      });
+
+      if (!response.ok) {
+        // e.g. BusinessException -> 500 {"exceptionMessage": "User not Available"}
+        const message = await readErrorMessage(response);
+        setError(`Invalid email or password (${message}).`);
+        return;
+      }
 
       const userData = await response.json();
-    console.log("User Data:", userData);
-      // Store the user data in AuthContext
       login(userData);
+      toast.success(`Welcome back${userData?.fullName ? `, ${userData.fullName}` : ""}!`);
+      navigate("/dashboard");
+    } catch (err) {
+      console.error("Sign in failed:", err);
+      toast.error("Unable to sign in", NETWORK_ERROR_MESSAGE);
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-    navigate("/dashboard");
-  }).catch((err) => {
-    console.error("Sign in failed:", err);
-    setError(true);
-  });
-
-            
-
-
-  }
   return (
     <form className={styles.signupForm} onSubmit={authenticateUser}>
       <div>
@@ -59,9 +61,11 @@ const SignInForm=() =>{
         <input ref={password} className="input" id="password" placeholder="Enter your password" type="password" />
       </div>
 
-      {error && <p className={styles.errorText}>Invalid email or password.</p>}
+      {error && <p className={styles.errorText}>{error}</p>}
 
-      <button className="btn btn-primary btn-block" type="submit">Sign in</button>
+      <button className="btn btn-primary btn-block" type="submit" disabled={submitting}>
+        {submitting ? "Signing in…" : "Sign in"}
+      </button>
     </form>
   );
 };
