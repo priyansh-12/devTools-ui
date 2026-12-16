@@ -34,3 +34,45 @@
   font-size: 18px;
   font-weight: 700;
 }
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.refreshButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.refreshButton:hover:not(:disabled) {
+  background: var(--track);
+  border-color: #4a3f8f;
+  color: var(--vt);
+}
+
+.refreshButton:disabled {
+  cursor: default;
+  color: var(--vt);
+}
+
+.spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
