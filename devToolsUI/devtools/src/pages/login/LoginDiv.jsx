@@ -1,4 +1,4 @@
-import DescribeLog from "./describeLog";
+import DescribeLog from "./DescribeLog";
 
 import styles from "./login.module.css";
 import SignUpPart from "./SignUpPart";

@@ -72,6 +72,7 @@ public class ProjectServiceImpl implements ProjectService {
             List<ProjectListDto> projectListDtoList = new ArrayList<>();
             for(Project project : projects){
                 ProjectListDto projectListDto = new ProjectListDto();
+                projectListDto.setId(project.getId());
                 projectListDto.setProjectDescription(project.getDescription());
                 projectListDto.setProjectName(project.getProjectName());
 

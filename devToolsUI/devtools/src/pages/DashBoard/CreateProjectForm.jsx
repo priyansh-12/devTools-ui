@@ -1,8 +1,10 @@
-import { useRef } from 'react';
+import { useContext, useRef } from 'react';
+import { ProjectList } from '../../store/ProjectContext';
 import styles from './form.module.css';
 import { useNavigate } from "react-router-dom";
 
-const CreateProjectForm = ({ setShowForm,user,setRefreshed }) =>{
+const CreateProjectForm = ({ setShowForm,user }) =>{
+  const { getData } = useContext(ProjectList);
 
   const projectName  = useRef(null);
     const projectDescription  = useRef(null);
@@ -44,12 +46,12 @@ const createProject = async (e) => {
         if (projectCreateResponse.ok && responseData.trim() === "Success") {
             console.log("Project Created Successfully");
             setShowForm(false);
+            await getData();
             console.log("now going to Dashboard");
             navigate("/dashboard");
         } else {
             console.log("Project Creation Failed:", responseData);
         }
-setRefreshed(true);
     } catch (error) {
         console.error("Error creating project:", error);
     }

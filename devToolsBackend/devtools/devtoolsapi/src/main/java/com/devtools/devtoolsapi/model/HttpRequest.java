@@ -45,6 +45,9 @@ public class HttpRequest {
     private Boolean isDeleted;
 
     public Map<String,String> getHeaderMap(){
+        if (this.headers == null || this.headers.isBlank()) {
+            return new HashMap<>();
+        }
         ObjectMapper mapper = new ObjectMapper();
        return mapper.readValue(
                 this.headers,

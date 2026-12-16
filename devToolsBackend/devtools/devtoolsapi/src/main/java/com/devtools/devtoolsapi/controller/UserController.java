@@ -18,5 +18,5 @@ public interface UserController {
 	public Users authenticateUser(@RequestBody AuthenticateWrapper authenticateWrapper) ;
 
 	@PostMapping(path = "create-user")
-	public String createUser(UserCreateWrapper userCreateWrapper);
+	public String createUser(@RequestBody UserCreateWrapper userCreateWrapper);
 }

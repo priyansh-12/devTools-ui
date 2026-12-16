@@ -17,7 +17,7 @@ public class UserHelper {
         user.setEmail(userCreateWrapper.getEmail());
         user.setFullName(userCreateWrapper.getFullName());
         user.setPassword(userCreateWrapper.getPassword());
-        user.setUsername(userCreateWrapper.getPassword());
+        user.setUsername(userCreateWrapper.getUserName());
         return user;
     }
 }

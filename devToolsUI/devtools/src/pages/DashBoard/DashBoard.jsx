@@ -14,20 +14,19 @@ const DashBoard = () => {
 
     const { user } = useContext(AuthContext);
     const [showForm ,setShowForm] = useState(false);
-    const[refreshed,setRefreshed] = useState(false);
 
 
     return (
 <>
 <div className={style.backgroundDiv}>
-      <div className={styles.welcomeBackTxtDiv}> <h1 className={styles.welcomeBackTxt}>Welcome Back, Priyansh</h1></div>
+      <div className={styles.welcomeBackTxtDiv}> <h1 className={styles.welcomeBackTxt}>Welcome Back{user?.fullName ? `, ${user.fullName}` : ""}</h1></div>
 
        <StatContainer />
      
 
      <ProjectHeadingAndButton setShowForm={setShowForm} />
 
-       {showForm && <CreateProjectForm setShowForm={setShowForm} user={user} setRefreshed={setRefreshed}/>}
+       {showForm && <CreateProjectForm setShowForm={setShowForm} user={user}/>}
        <ProjectListsDiv  /> 
      </div>
   </>

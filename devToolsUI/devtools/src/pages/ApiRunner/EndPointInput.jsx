@@ -1,3 +1,4 @@
+import { forwardRef, useImperativeHandle, useRef } from 'react';
 import style from './EndPointInput.module.css';
 
 const EndPointInput = forwardRef(({ isReadOnly }, ref) => {
@@ -11,23 +12,31 @@ const EndPointInput = forwardRef(({ isReadOnly }, ref) => {
     }),
   }));
 
-    return (
-        <div className={`${style.panel} ${style.url}`}>
-            <select aria-label="Method"  disabled={isReadOnly} className={isReadOnly === true ? style.readOnlySelect : ""} >
-              <option>POST</option>
-              <option>GET</option>
-              <option>PUT</option>
-              <option>DELETE</option>
-            </select>
-            <input
-              type="text"
-              id="url"
-              defaultValue="https://api.shop.dev/orders"
-              aria-label="Request URL"
-              readOnly={isReadOnly}
-              className={isReadOnly === true ? style.plainInput : ""}
-            />
-          </div>
-    );
-}
+  return (
+    <div className={`${style.panel} ${style.url}`}>
+      <select
+        ref={methodRef}
+        aria-label="Method"
+        disabled={isReadOnly}
+        className={isReadOnly === true ? style.readOnlySelect : ""}
+      >
+        <option>POST</option>
+        <option>GET</option>
+        <option>PUT</option>
+        <option>PATCH</option>
+        <option>DELETE</option>
+      </select>
+      <input
+        ref={urlRef}
+        type="text"
+        id="url"
+        defaultValue="https://api.shop.dev/orders"
+        aria-label="Request URL"
+        readOnly={isReadOnly}
+        className={isReadOnly === true ? style.plainInput : ""}
+      />
+    </div>
+  );
+});
+
 export default EndPointInput;

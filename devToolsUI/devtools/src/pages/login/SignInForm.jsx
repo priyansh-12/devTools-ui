@@ -13,9 +13,9 @@ const SignInForm=() =>{
 
   const authenticateUser = async (e) => {
     e.preventDefault();
+    setError(false);
 
     console.log("Email:", email.current.value);
-    console.log("Password:", password.current.value);
 
        const userData = fetch("http://localhost:8082/users/authenticate-user", {
       method: "POST",
@@ -37,6 +37,9 @@ const SignInForm=() =>{
       login(userData);
 
     navigate("/dashboard");
+  }).catch((err) => {
+    console.error("Sign in failed:", err);
+    setError(true);
   });
 
             

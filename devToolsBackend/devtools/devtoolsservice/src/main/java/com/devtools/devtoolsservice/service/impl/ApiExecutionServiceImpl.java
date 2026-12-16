@@ -43,7 +43,7 @@ public class ApiExecutionServiceImpl implements ApiExecutionService {
              log.info("Http Request Integeration log Created");
 
              processTheApisLoops(httpRequestIntegrationLog,httpRequest);
-             httpRequestIntegrationLog.setStatus("COMPELETED");
+             httpRequestIntegrationLog.setStatus("COMPLETED");
              httpRequestIntegrationLogRepository.save(httpRequestIntegrationLog);
 
          }catch(BusinessException be){

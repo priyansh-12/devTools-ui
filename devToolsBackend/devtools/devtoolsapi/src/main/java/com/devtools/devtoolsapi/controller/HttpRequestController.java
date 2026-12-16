@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 public interface HttpRequestController {
 
     @PostMapping(produces =  MediaType.APPLICATION_JSON_VALUE)
-    public HttpRequest createHttpRequest(HttpRequest httpRequest);
+    public HttpRequest createHttpRequest(@RequestBody HttpRequest httpRequest);
 
     @PatchMapping( path = "/execute-api/{httpRequestId}",produces =  MediaType.APPLICATION_JSON_VALUE)
     public String startApiExecution(@PathVariable("httpRequestId") Integer httpRequestId);

@@ -43,11 +43,7 @@ const RequestConfigTabs = () =>{
             JSON body. Use table.column to pull data from your ER tables.
           </label>
 
-          <textarea id="bd" spellCheck={false}>
-            {`{
-
-}`}
-          </textarea>
+          <textarea id="bd" spellCheck={false} defaultValue={"{\n\n}"} />
         </div>
       )}
 

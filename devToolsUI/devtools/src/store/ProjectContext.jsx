@@ -9,6 +9,10 @@ const ProjectContext = ({ children }) => {
   const [projectList, setProjectList] = useState(null);
 const{user} = useContext(AuthContext);
   const showProjectList = async () => {
+    if (!user) {
+      // Not logged in (e.g. page was refreshed): nothing to fetch yet.
+      return;
+    }
     try {
       console.log("Going to hit the backend");
 
@@ -31,12 +35,10 @@ const response = await fetch(
     }
   };
 
-  const getData =()=>{
-    showProjectList();
-  }
+  const getData = () => showProjectList();
 
   return (
-    <ProjectList.Provider value={{ showProjectList, projectList ,getData}}>
+    <ProjectList.Provider value={{ showProjectList, projectLists: projectList, getData }}>
       {children}
     </ProjectList.Provider>
   );
