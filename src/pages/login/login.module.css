@@ -1,63 +1,111 @@
-.loginDiv{
+.loginDiv {
   display: flex;
-  flex-direction: row; /* side by side; this is the default */
-
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color:rgb(157, 188, 209)
-}
-
-.signUpForm{
-    background-color:white;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-
-  width: 100%;
-  max-width: 600px;
-  padding: 40px;
-  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(122, 85, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(60, 197, 150, 0.1), transparent 40%),
+    var(--bg);
 }
+
+.shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 960px;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+/* Left: product pitch */
 .describeDiv {
   display: flex;
   flex-direction: column;
-    background-color:#ADD8E6;
-  width: 100%;
-  max-width: 500px;
-  padding: 30px;
-  box-sizing: border-box;
-  border-color: rgb(0, 0, 0);
-  border-width:3px;
-  height: 30.6em;
+  gap: 18px;
+  padding: 44px;
+  background: linear-gradient(160deg, #2b2167 0%, #1c1a3a 70%);
+  border-right: 1px solid var(--line);
 }
 
 .describeTitle {
-  margin: 30px 0 10px;
-
-  font-size: 40px;
+  margin-top: auto;
+  font-size: 36px;
+  font-weight: 800;
   line-height: 1.15;
-  font-weight: 700;
-
-  color: rgb(25, 34, 135);
+  letter-spacing: -0.02em;
 }
 
 .describeSubtitle {
-  margin: 20px 0 20px;
-
-  font-size: 18px;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color: rgb(25, 34, 135);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .describeFooter {
-  margin: 20px;
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ms);
+  color: var(--mt);
+  font-size: 13px;
+  font-weight: 700;
+}
 
-  font-size: 16px;
-  font-weight: 600;
+/* Right: sign-in form */
+.signUpForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 44px;
+}
 
-  color: rgb(25, 34, 135);
+.formTitle {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.formSubtitle {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.switchText {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.switchText a {
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .describeDiv {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 32px;
+  }
+
+  .describeTitle {
+    margin-top: 12px;
+    font-size: 28px;
+  }
+
+  .signUpForm {
+    padding: 32px;
+  }
 }

@@ -1,59 +1,36 @@
-.welcomeBackTxt{
-    font-size: 40px;
-    font-style: italic;
-    margin-top: 26px;
-}
-.yourProjects{
-    font-size: 25px;
-    font-style: italic;
-    margin-top: 26px;
-    display: inline-block;
-
-}
-.statsContainer {
-    display: flex;
-    width: 100%;
-    gap: 10px;
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1200px;
 }
 
-.headerDiv{
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.welcomeBackTxt {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.sectionHeader {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
-
-.open-form-btn {
-  background-color: #2563eb;
-  color: white;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.open-form-btn:hover {
-  background-color: #1d4ed8;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-}
-
-.open-form-btn:active {
-  transform: translateY(0);
-}
-
-.open-form-btn:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 3px;
-}
-
-
-
-/*Create Project Button */
-.middleDiv{
-  display: flex;
-
+.yourProjects {
+  font-size: 18px;
+  font-weight: 700;
 }

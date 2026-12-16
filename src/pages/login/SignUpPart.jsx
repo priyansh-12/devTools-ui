@@ -1,15 +1,19 @@
 import styles from "./login.module.css";
 import SignInForm from "./SignInForm";
 
-const SignUpPart=() =>{
+const SignUpPart = () => {
+  return (
+    <div className={styles.signUpForm}>
+      <div>
+        <h2 className={styles.formTitle}>Sign in</h2>
+        <p className={styles.formSubtitle}>Welcome back! Enter your details to continue.</p>
+      </div>
+      <SignInForm />
+      <p className={styles.switchText}>
+        New to DevDeck? <a href="/login">Create an account</a>
+      </p>
+    </div>
+  );
+};
 
-    return(
-        <div className={styles.signUpForm}>
-            <h2>Sign In</h2>
-        <SignInForm></SignInForm>
-        <h3>New to this site ? <a href="/login">Sign Up</a></h3>
-        </div>
-    );
-
-}
 export default SignUpPart;

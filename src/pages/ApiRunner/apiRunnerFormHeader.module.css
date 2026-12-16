@@ -1,92 +1,48 @@
-
-
-div {
-    display: block;
-    unicode-bidi: isolate;
-}
-body {
-    margin: 0;
-    background: #171252;
-    color: var(--ink);
-    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-.seg{
-  display:inline-flex;background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;padding:4px;
-  gap:4px;
-  margin-bottom:18px;
-  margin-top: 7%;
-}
-.seg button{display:flex;align-items:center;gap:8px;border:none;background:none;padding:9px 16px;border-radius:9px;font:700 13px "Manrope",sans-serif;color:var(--muted);cursor:pointer}
-.seg button em{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--track);display:grid;place-items:center;font-size:11px}
-.seg button.on{background:var(--vs);color:var(--vt)}
-.seg button.on em{background:var(--violet);color:#fff}
-.seg button.done em{background:var(--mint);color:#fff}
-@font-face {
-    font-family: 'Manrope';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSuXd.woff2) format('woff2');
-    unicode-range: U +0460 -052F, U +1C80 -1C8A, U +20B4, U +2DE0 -2DFF, U + A640-A69F, U + FE2E-FE2F;
+.seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --ink: #edebff;
-        --muted: #a4a2c0;
-        --line: #2d2a4f;
-        --bg: #13112a;
-        --card: #1c1a3a;
-        --violet: #7a55ff;
-        --vs: #2b2560;
-        --vt: #b9a8ff;
-        --mint: #3cc596;
-        --ms: #16352e;
-        --mt: #6fe0b8;
-        --red: #ff6b70;
-        --rs: #3a1c26;
-        --rt: #ff9a9e;
-        --code: #161433;
-        --track: #2a2750;
-        color-scheme: dark;
-    }
-}
-:root {
-    --ink: #1b1740;
-    --muted: #6b6a86;
-    --line: #e7e5f3;
-    --bg: #f7f6fc;
-    --card: #fff;
-    --violet: #6c47ff;
-    --vs: #efebff;
-    --vt: #4b2fd1;
-    --mint: #12a072;
-    --ms: #e3f6ee;
-    --mt: #0b7a56;
-    --red: #e5484d;
-    --rs: #fde8ea;
-    --rt: #b4232a;
-    --code: #faf9ff;
-    --track: #eeecf7;
-    color-scheme: light;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-*, *::before, *::after {
-    box-sizing: border-box;
+.seg button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
 }
 
-@font-face {
-    font-family: 'Manrope';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSuXd.woff2) format('woff2');
-    unicode-range: U +0460 -052F, U +1C80 -1C8A, U +20B4, U +2DE0 -2DFF, U + A640-A69F, U + FE2E-FE2F;
+.seg button:hover {
+  color: var(--ink);
+}
+
+.seg button em {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--track);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.seg button.on {
+  background: var(--vs);
+  color: var(--vt);
+}
+
+.seg button.on em {
+  background: var(--violet);
+  color: #fff;
 }

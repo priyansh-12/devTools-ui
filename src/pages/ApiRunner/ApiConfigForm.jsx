@@ -1,22 +1,20 @@
-import style from './ApiConfigForm.module.css';
 import RequestChecks from './RequestChecks';
 import RequestConfigTabs from './RequestConfigTabs';
+import pageStyles from './ApiRunner.module.css';
 import styles from './RequestConfig.module.css';
 
-const ApiConfigForm = () =>{
+const ApiConfigForm = () => {
+  return (
+    <div className={pageStyles.grid}>
+      <div className={`card ${styles.panel}`}>
+        <RequestConfigTabs />
+      </div>
 
-        return (
-<div id="v-cfg" className={style.col}>
+      <div className={`card ${styles.panel}`}>
+        <RequestChecks />
+      </div>
+    </div>
+  );
+};
 
-    <div className={`${styles.panel} ${styles.box}`}>
-          <RequestConfigTabs/>
-          </div>
-
-          <div className={`${styles.panel} ${styles.box}`}>
-          <RequestChecks/>
-          </div>
-</div>
-
-        );
-}
 export default ApiConfigForm;

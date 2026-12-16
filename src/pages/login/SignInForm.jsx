@@ -17,7 +17,7 @@ const SignInForm=() =>{
 
     console.log("Email:", email.current.value);
 
-       const userData = fetch("http://localhost:8082/users/authenticate-user", {
+       fetch("http://localhost:8082/users/authenticate-user", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -46,28 +46,23 @@ const SignInForm=() =>{
 
 
   }
-    return(
-<form className={styles.signupForm}>
+  return (
+    <form className={styles.signupForm} onSubmit={authenticateUser}>
+      <div>
+        <label className="label" htmlFor="Email">Email</label>
+        <input ref={email} className="input" id="Email" placeholder="you@example.com" type="email" />
+      </div>
 
-  <label className={styles.formLabel} htmlFor="Email"> Email  </label>
-  <input  ref={email}  className={styles.formInput}  id="Email" placeholder="Enter email"   type="email" />
-  {error && <h5 className={styles.errorText}>Invalid Email or Password</h5>}  
+      <div>
+        <label className="label" htmlFor="password">Password</label>
+        <input ref={password} className="input" id="password" placeholder="Enter your password" type="password" />
+      </div>
 
-  <label className={styles.formLabel} htmlFor="password"> Password  </label>
-  <input  ref={password}  className={styles.formInput}  id="password"    placeholder="Enter password" type="password"  />
+      {error && <p className={styles.errorText}>Invalid email or password.</p>}
 
-  <button className={styles.signupButton} type="submit" onClick={authenticateUser}> Sign In  </button>
-</form>
-
-
-    );
-
-}
-
-const userDataObject={
-    name:"John Doe",
-    email:"john.doe@example.com"
-
-}
+      <button className="btn btn-primary btn-block" type="submit">Sign in</button>
+    </form>
+  );
+};
 
 export default SignInForm;

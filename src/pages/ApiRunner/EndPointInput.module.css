@@ -1,84 +1,52 @@
 .url {
-    display: flex;
-    gap: 8px;
-    padding: 8px;
-}
-.panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-}
-*, *::before, *::after {
-    box-sizing: border-box;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
 }
 
-
-select {
-    width: 96px;
-    color: var(--mt);
-}
-input {
-    flex: 1;
-    min-width: 0;
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 13px;
-}
-.url input {
-    flex: 1;
-    min-width: 0;
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 13px;
-}
-.url select, .url input {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--bg);
-    color: var(--ink);
-    font: 600 14px "Manrope", sans-serif;
-    padding: 11px 12px;
-}
-.url select {
-    width: 96px;
-    color: var(--mt);
-}
-
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
-@font-face {
-    font-family: 'Manrope';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSuXd.woff2) format('woff2');
-    unicode-range: U +0460 -052F, U +1C80 -1C8A, U +20B4, U +2DE0 -2DFF, U + A640-A69F, U + FE2E-FE2F;
-}
-
-.readOnlySelect {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-image: none !important;
-  cursor: default;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    color: var(--ink);
-
-}
-.plainInput {
-  border: none;
+.method,
+.urlInput {
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--code);
+  color: var(--ink);
   outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.method:focus,
+.urlInput:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(122, 85, 255, 0.2);
+}
+
+.method {
+  flex-shrink: 0;
+  width: 110px;
+  padding: 0 12px;
+  color: var(--mt);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.urlInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* Run tab: the request is shown read-only */
+.readOnly {
   background: transparent;
-  box-shadow: none;
-  padding-left: 0;
+  border-color: transparent;
   cursor: default;
-  color: inherit;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
+  appearance: none;
+}
+
+.readOnly:focus {
+  border-color: transparent;
+  box-shadow: none;
 }

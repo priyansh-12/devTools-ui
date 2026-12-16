@@ -1,23 +1,21 @@
-.logoContainer {
-  width: 100%;
-  margin: 0;
-  padding: 10px;
-  margin: 10px;
-  margin-left: 26px;
-  margin-top: 30px;
-}
-
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: rgb(25, 85, 135);
-  font-size: 24px;
-  font-weight: 700;
-  margin: 0;
-  padding: 0;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .logoIcon {
-  font-size: 23px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #9b7bff, var(--violet));
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 6px 16px rgba(108, 71, 255, 0.35);
 }

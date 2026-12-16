@@ -1,16 +1,12 @@
-import styles from './CreateProjectButton.module.css';
+import { FaPlus } from "react-icons/fa6";
 
-const CreateProjectButton =({setShowForm})=>{
-    
-    
-    return (
-                <div className={styles.buttonDiv}>
-             <button  type="button"  className= {styles.createButton} onClick={() => setShowForm(true)}>
-         <span className="plus-icon">+</span>
-  <span>Create Project</span>
-      
-        </button>
-        </div>
-    );
-}
+const CreateProjectButton = ({ setShowForm }) => {
+  return (
+    <button type="button" className="btn btn-primary" onClick={() => setShowForm(true)}>
+      <FaPlus />
+      <span>Create Project</span>
+    </button>
+  );
+};
+
 export default CreateProjectButton;

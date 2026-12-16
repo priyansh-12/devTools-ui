@@ -1,49 +1,55 @@
-
 .statsContainer {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
 }
 
-.projectCounts,
-.apiRunners,
-.notes {
+.stat {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 16px;
   padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background-color: #fff;
-  flex: 1;
-  min-width: 180px;
 }
 
 .iconDiv {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  color: #6c63ff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.violet {
+  background: var(--vs);
+  color: var(--vt);
+}
+
+.mint {
+  background: var(--ms);
+  color: var(--mt);
+}
+
+.amber {
+  background: var(--as);
+  color: var(--amber);
 }
 
 .textDiv {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 2px;
 }
 
 .statValue {
-  margin: 0;
   font-size: 24px;
-  font-weight: 600;
-  font-style: bold;
-  color: #333;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .statTitle {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 400;
-  color: #777;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
 }

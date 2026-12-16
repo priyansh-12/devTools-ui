@@ -13,12 +13,12 @@ const EndPointInput = forwardRef(({ isReadOnly }, ref) => {
   }));
 
   return (
-    <div className={`${style.panel} ${style.url}`}>
+    <div className={`card ${style.url}`}>
       <select
         ref={methodRef}
         aria-label="Method"
         disabled={isReadOnly}
-        className={isReadOnly === true ? style.readOnlySelect : ""}
+        className={`${style.method} ${isReadOnly ? style.readOnly : ""}`}
       >
         <option>POST</option>
         <option>GET</option>
@@ -33,7 +33,7 @@ const EndPointInput = forwardRef(({ isReadOnly }, ref) => {
         defaultValue="https://api.shop.dev/orders"
         aria-label="Request URL"
         readOnly={isReadOnly}
-        className={isReadOnly === true ? style.plainInput : ""}
+        className={`${style.urlInput} ${isReadOnly ? style.readOnly : ""}`}
       />
     </div>
   );

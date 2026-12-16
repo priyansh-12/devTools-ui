@@ -57,61 +57,47 @@ const createProject = async (e) => {
     }
 };
 
-    return(
-        <>
-          <div className={styles.overlay}>
-      <div className={styles.popup}>
-        <h2 className={styles.formTitle}>Create Project</h2>
+    return (
+      <div className={styles.overlay} onClick={() => setShowForm(false)}>
+        <div className={styles.popup} onClick={(e) => e.stopPropagation()}>
+          <h2 className={styles.formTitle}>Create Project</h2>
+          <p className={styles.formSubtitle}>Group your API runs and ER diagrams together.</p>
 
-        <form className={styles.form}>
-          <label
-            className={styles.formLabel}
-            htmlFor="ProjectName"
-          >
-            Project Name
-          </label>
+          <form className={styles.form} onSubmit={createProject}>
+            <div>
+              <label className="label" htmlFor="ProjectName">Project Name</label>
+              <input
+                className="input"
+                id="ProjectName"
+                placeholder="e.g. Shop API"
+                type="text"
+                ref={projectName}
+                autoFocus
+              />
+            </div>
 
-          <input
-            className={styles.formInput}
-            id="ProjectName"
-            placeholder="Enter Project Name"
-            type="text" ref={projectName}
-          />
+            <div>
+              <label className="label" htmlFor="description">Description</label>
+              <input
+                className="input"
+                id="description"
+                placeholder="What is this project about?"
+                type="text"
+                ref={projectDescription}
+              />
+            </div>
 
-          <label
-            className={styles.formLabel}
-            htmlFor="description"
-          >
-            Description
-          </label>
-
-          <input
-            className={styles.formInput}
-            id="description"
-            placeholder="Enter Description"
-            type="text" ref={projectDescription}
-          />
-
-          <div className={styles.buttonGroup}>
-            <button
-              className={styles.closeButton}
-              type="button"
-              onClick={ createProject }
-            >
-              submit
-            </button>
-             <button
-              className={styles.closeButton}
-              type="button"
-              onClick={ ()=>setShowForm(false) }
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
+            <div className={styles.buttonGroup}>
+              <button className="btn btn-ghost" type="button" onClick={() => setShowForm(false)}>
+                Cancel
+              </button>
+              <button className="btn btn-primary" type="submit">
+                Create Project
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
-        </>
     );
 }
 

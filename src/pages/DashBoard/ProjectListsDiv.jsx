@@ -24,12 +24,20 @@ const ProjectListsDiv = () => {
   }, []);
 
   if (loading) {
-    return <p>Loading projects...</p>;
+    return <p className={styles.emptyState}>Loading projects...</p>;
+  }
+
+  if (!projectLists || projectLists.length === 0) {
+    return (
+      <p className={styles.emptyState}>
+        No projects yet. Create your first project to get started.
+      </p>
+    );
   }
 
   return (
     <div className={styles.ProjectDivContainer}>
-      {(projectLists ?? []).map((project) => (
+      {projectLists.map((project) => (
         <ProjectDiv
           key={project.id}
           project={project}

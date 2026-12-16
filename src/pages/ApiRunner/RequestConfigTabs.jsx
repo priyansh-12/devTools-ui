@@ -11,7 +11,7 @@ const RequestConfigTabs = () =>{
 
   return (
 
-<div className={style.testing}> 
+<div> 
       {/* Tabs */}
       <div className={style.tabs}>
         <button
@@ -43,7 +43,7 @@ const RequestConfigTabs = () =>{
             JSON body. Use table.column to pull data from your ER tables.
           </label>
 
-          <textarea id="bd" spellCheck={false} defaultValue={"{\n\n}"} />
+          <textarea id="bd" className={`input ${style.textarea}`} spellCheck={false} defaultValue={"{\n\n}"} />
         </div>
       )}
 
@@ -52,18 +52,18 @@ const RequestConfigTabs = () =>{
         <div id="p-headers">
           <div className={style.kv}>
             <input
-              className={style.input}
+              className="input"
               defaultValue="Content-Type"
             />
             <input
-              className={style.input}
+              className="input"
               defaultValue="application/json"
             />
           </div>
 
           <div className={style.kv}>
-            <input className={style.input} placeholder="Key" />
-            <input className={style.input} placeholder="Value" />
+            <input className="input" placeholder="Key" />
+            <input className="input" placeholder="Value" />
           </div>
         </div>
       )}
@@ -77,8 +77,8 @@ const RequestConfigTabs = () =>{
 
           <select
             id="au"
-            className={style.input}
-            style={{ marginBottom: "10px" }}
+            className="input"
+            style={{ marginBottom: "14px" }}
           >
             <option>Bearer token</option>
             <option>API key</option>
@@ -91,7 +91,7 @@ const RequestConfigTabs = () =>{
 
           <input
             id="tk"
-            className={style.input}
+            className="input input-mono"
             defaultValue="eyJhbGciOi••••••••"
           />
         </div>
