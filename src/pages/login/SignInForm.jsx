@@ -3,6 +3,7 @@ import styles from "./signupform.module.css";
 import { useRef, useState } from "react";
 import { useContext } from "react";
 import { AuthContext } from "../../store/AuthContext.jsx";
+import { apiUrl } from "../../api/client";
 
 const SignInForm=() =>{
       const email = useRef(null);
@@ -17,7 +18,7 @@ const SignInForm=() =>{
 
     console.log("Email:", email.current.value);
 
-       fetch("http://localhost:8082/users/authenticate-user", {
+       fetch(apiUrl("/users/authenticate-user"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

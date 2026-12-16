@@ -1,5 +1,6 @@
 import { useContext, useRef } from 'react';
 import { ProjectList } from '../../store/ProjectContext';
+import { apiUrl } from '../../api/client';
 import styles from './form.module.css';
 import { useNavigate } from "react-router-dom";
 
@@ -22,7 +23,7 @@ const createProject = async (e) => {
         );
 
         const projectCreateResponse = await fetch(
-            "http://localhost:8082/projects/initiate-project",
+            apiUrl("/projects/initiate-project"),
             {
                 method: "POST",
                 headers: {

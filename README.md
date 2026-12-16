@@ -12,7 +12,11 @@ npm install
 npm run dev
 ```
 
-The app runs at http://localhost:5173 and currently expects the backend at http://localhost:8082.
+The app runs at http://localhost:5173. API calls go to `/api/...`, and the Vite dev server
+forwards them to the backend at http://localhost:8082 (see `vite.config.js`). To use a
+different backend URL, copy `.env.example` to `.env.local` and set `BACKEND_URL`.
+
+Call the backend through `apiUrl()` from `src/api/client.js`, never with a hardcoded URL.
 
 ## Scripts
 
