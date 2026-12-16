@@ -11,7 +11,7 @@ const RequestConfigTabs = () =>{
 
   return (
 
-<div> 
+<div className={style.tabsRoot}>
       {/* Tabs */}
       <div className={style.tabs}>
         <button
@@ -38,7 +38,7 @@ const RequestConfigTabs = () =>{
 
       {/* Body Section */}
       {activeTab === "body" && (
-        <div id="p-body">
+        <div id="p-body" className={style.tabBody}>
           <label className={style.lab} htmlFor="bd">
             JSON body. Use table.column to pull data from your ER tables.
           </label>
@@ -49,7 +49,7 @@ const RequestConfigTabs = () =>{
 
       {/* Headers Section */}
       {activeTab === "headers" && (
-        <div id="p-headers">
+        <div id="p-headers" className={style.tabBody}>
           <div className={style.kv}>
             <input
               className="input"
@@ -70,7 +70,7 @@ const RequestConfigTabs = () =>{
 
       {/* Auth Section */}
       {activeTab === "auth" && (
-        <div id="p-auth">
+        <div id="p-auth" className={style.tabBody}>
           <label className={style.lab} htmlFor="au">
             Type
           </label>

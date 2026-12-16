@@ -11,7 +11,9 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         // "/api/users/authenticate-user" -> "http://localhost:8082/users/authenticate-user"
-        '/api': {
+        // Match "/api/" only (a key starting with ^ is a regex), so page routes
+        // like "/apirunner" are still served by the app and not sent to the backend.
+        '^/api/': {
           target: backend,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),

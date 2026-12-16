@@ -1,6 +1,24 @@
 .panel {
+  display: flex;
+  flex-direction: column;
   padding: 18px 20px;
   min-width: 0;
+}
+
+/* Fills the panel so the tab content below can stretch. */
+.tabsRoot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Content under Body / Headers / Auth. A fixed minimum height keeps the panel
+   the same size whichever tab is open, and lines it up with the Checks panel. */
+.tabBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 236px;
 }
 
 .panel h3 {
@@ -50,6 +68,7 @@
 }
 
 .textarea {
+  flex: 1;
   min-height: 180px;
   resize: vertical;
   font-family: var(--mono);
