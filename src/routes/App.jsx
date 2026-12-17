@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Dashboard from '../pages/DashBoard/DashBoard'
 import MainLayout from '../layout/MainLayout'
 import ApiRunner from '../pages/ApiRunner/ApiRunner'
+import ApiList from '../pages/ApiList/ApiList'
 
 function App() {
 
@@ -17,7 +18,9 @@ function App() {
         {/* Dashboard and other pages with sidebar */}
         <Route element={<MainLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/apirunner" element={<ApiRunner/>} />
+          <Route path="/apirunner" element={<ApiList />} />
+          <Route path="/apirunner/new" element={<ApiRunner />} />
+          <Route path="/apirunner/:apiId" element={<ApiRunner />} />
         </Route>
 
         {/* Default page */}

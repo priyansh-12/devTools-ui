@@ -83,6 +83,7 @@ Response `200`:
 
 To be agreed before the Run screen is built. Draft of what the UI will need:
 
+- List the user's configured APIs (the API Runner list page): id, name, method, path, project, linked table, and the last run's passed / total and time. The page uses mock data in `src/pages/ApiList/apiList.mock.js` until this exists.
 - Save a request config: method, URL, headers, body, auth, total requests, concurrency, timeout
 - Start a run, returning a run id right away (the run continues in the background)
 - Poll the run's progress: completed / failed / total

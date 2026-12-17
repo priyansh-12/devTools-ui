@@ -1,0 +1,270 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Search ---------- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.search {
+  position: relative;
+  flex: 0 1 340px;
+  min-width: 220px;
+}
+
+.search input {
+  padding-left: 38px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* ---------- Table ---------- */
+
+.tableCard {
+  overflow-x: auto;
+}
+
+.list {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+
+.list th {
+  padding: 16px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.list td {
+  padding: 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+
+.list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.list tbody tr {
+  transition: background 0.15s;
+}
+
+.list tbody tr:hover,
+.selectedRow {
+  background: var(--card-hover);
+}
+
+.list th:first-child,
+.list td:first-child {
+  padding-left: 18px;
+}
+
+.list th:last-child,
+.list td:last-child {
+  padding-right: 18px;
+}
+
+.checkCell {
+  width: 44px;
+}
+
+.check {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--violet);
+  cursor: pointer;
+}
+
+.apiName {
+  font-weight: 700;
+}
+
+.endpoint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.method {
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.get { background: var(--ms); color: var(--mt); }
+.post { background: var(--vs); color: var(--vt); }
+.put { background: var(--as); color: var(--amber); }
+.patch { background: #172b45; color: #5aa9ff; }
+.delete { background: var(--rs); color: var(--rt); }
+
+.path {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.project {
+  white-space: nowrap;
+}
+
+.table {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--track);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ---------- Last run ---------- */
+
+.run {
+  width: 160px;
+}
+
+.runTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.runText {
+  font-weight: 700;
+}
+
+.when,
+.never {
+  color: var(--muted);
+}
+
+.track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.runText.good { color: var(--mt); }
+.runText.warn { color: var(--amber); }
+.runText.bad { color: var(--rt); }
+.fill.good { background: var(--mint); }
+.fill.warn { background: var(--amber); }
+.fill.bad { background: var(--red); }
+
+/* ---------- Actions ---------- */
+
+.actionsHead {
+  text-align: right !important;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.iconButton,
+.runButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.iconButton {
+  width: 36px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.iconButton:hover {
+  background: var(--track);
+  color: var(--ink);
+}
+
+.runButton {
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #4a3f8f;
+  background: var(--vs);
+  color: var(--ink);
+}
+
+.runButton:hover {
+  background: #352d75;
+}
+
+.playIcon {
+  font-size: 9px;
+}
+
+.empty {
+  padding: 40px 16px;
+  color: var(--muted);
+  text-align: center;
+}

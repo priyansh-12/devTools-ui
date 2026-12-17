@@ -12,6 +12,21 @@
   gap: 16px;
 }
 
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.back:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
 .title {
   font-size: 30px;
   font-weight: 800;

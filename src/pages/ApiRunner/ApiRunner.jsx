@@ -3,6 +3,8 @@ import ApiConfigFormHeader from './ApiConfigFormHeader';
 import EndPointInput from './EndPointInput';
 import styles from './ApiRunner.module.css';
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FaArrowLeft } from 'react-icons/fa6';
 
 const ApiRunner = () => {
   const [activeTab, setActiveTab] = useState(2);
@@ -13,6 +15,9 @@ const ApiRunner = () => {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
+          <Link to="/apirunner" className={styles.back}>
+            <FaArrowLeft /> All APIs
+          </Link>
           <h1 className={styles.title}>API Runner</h1>
           <p className={styles.subtitle}>Configure a request, then fire it in bulk.</p>
         </div>
