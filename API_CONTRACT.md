@@ -79,6 +79,31 @@ Response `200`:
 
 ---
 
+## API Runner
+
+### `POST /http-request` — Used by the Save API button
+
+Body (the `HttpRequest` entity; `project` and `users` carry only the id):
+
+```json
+{
+  "requestName": "Create order",
+  "project": { "id": 3 },
+  "endPoint": "https://api.shop.dev/orders",
+  "httpType": "POST",
+  "totalRequest": 500,
+  "concurrencyNumber": 20,
+  "payload": "{ \"customerId\": \"orders.customer_id\" }",
+  "headers": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer tok123\"}",
+  "isDeleted": false,
+  "users": { "id": 7 }
+}
+```
+
+- `headers` is one JSON string. The Auth tab is folded into it (`Authorization: Bearer …` or `X-API-Key: …`).
+- Any 2xx counts as saved. Errors are read like everywhere else (see Errors).
+- Expected status and Timeout are shown in the form but not sent yet: the entity has no columns for them.
+
 ## API Runner — Planned
 
 To be agreed before the Run screen is built. Draft of what the UI will need:

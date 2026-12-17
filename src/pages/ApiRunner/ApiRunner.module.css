@@ -27,6 +27,13 @@
   text-decoration: none;
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .title {
   font-size: 30px;
   font-weight: 800;

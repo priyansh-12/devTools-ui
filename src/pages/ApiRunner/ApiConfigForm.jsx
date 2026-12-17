@@ -3,15 +3,15 @@ import RequestConfigTabs from './RequestConfigTabs';
 import pageStyles from './ApiRunner.module.css';
 import styles from './RequestConfig.module.css';
 
-const ApiConfigForm = () => {
+const ApiConfigForm = ({ form, update, setForm }) => {
   return (
     <div className={pageStyles.grid}>
       <div className={`card ${styles.panel}`}>
-        <RequestConfigTabs />
+        <RequestConfigTabs form={form} update={update} setForm={setForm} />
       </div>
 
       <div className={`card ${styles.panel}`}>
-        <RequestChecks />
+        <RequestChecks form={form} update={update} />
       </div>
     </div>
   );
