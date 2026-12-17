@@ -66,7 +66,7 @@
 
 .list {
   width: 100%;
-  min-width: 860px;
+  min-width: 760px;
   border-collapse: collapse;
 }
 
@@ -147,6 +147,10 @@
 .delete { background: var(--rs); color: var(--rt); }
 
 .path {
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 12px;
@@ -156,59 +160,17 @@
   white-space: nowrap;
 }
 
-.table {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--track);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* ---------- Last run ---------- */
-
-.run {
-  width: 160px;
-}
-
-.runTop {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-  font-size: 11px;
+.load {
   white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 12px;
 }
 
-.runText {
-  font-weight: 700;
-}
-
-.when,
-.never {
+.loadSub {
+  display: block;
   color: var(--muted);
+  font-size: 11px;
 }
-
-.track {
-  height: 4px;
-  border-radius: 999px;
-  background: var(--track);
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  border-radius: inherit;
-}
-
-.runText.good { color: var(--mt); }
-.runText.warn { color: var(--amber); }
-.runText.bad { color: var(--rt); }
-.fill.good { background: var(--mint); }
-.fill.warn { background: var(--amber); }
-.fill.bad { background: var(--red); }
 
 /* ---------- Actions ---------- */
 
@@ -264,6 +226,10 @@
 }
 
 .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   padding: 40px 16px;
   color: var(--muted);
   text-align: center;

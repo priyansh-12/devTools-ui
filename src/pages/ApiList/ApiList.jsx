@@ -4,13 +4,13 @@ import { FiSearch, FiUpload } from "react-icons/fi";
 import { FaPlus, FaPlay } from "react-icons/fa6";
 import { useToast } from "../../components/Toast/toastContext";
 import ApiRow from "./ApiRow";
-import { MOCK_APIS } from "./apiList.mock";
+import useConfiguredApis from "./useConfiguredApis";
 import styles from "./apiList.module.css";
 
 const ApiList = () => {
   const navigate = useNavigate();
   const toast = useToast();
-  const [apis] = useState(MOCK_APIS);
+  const { apis, status, reload } = useConfiguredApis();
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState(() => new Set());
 
@@ -18,7 +18,7 @@ const ApiList = () => {
     const query = search.trim().toLowerCase();
     if (!query) return apis;
     return apis.filter(
-      (api) => api.name.toLowerCase().includes(query) || api.path.toLowerCase().includes(query)
+      (api) => api.name.toLowerCase().includes(query) || api.endPoint.toLowerCase().includes(query)
     );
   }, [apis, search]);
 
@@ -114,13 +114,12 @@ const ApiList = () => {
               </th>
               <th>API</th>
               <th>Project</th>
-              <th>Data from</th>
-              <th>Last run</th>
+              <th>Load</th>
               <th className={styles.actionsHead}>Actions</th>
             </tr>
           </thead>
           <tbody>
-            {visible.map((api) => (
+            {status === "ready" && visible.map((api) => (
               <ApiRow
                 key={api.id}
                 api={api}
@@ -133,7 +132,22 @@ const ApiList = () => {
           </tbody>
         </table>
 
-        {visible.length === 0 && (
+        {status === "loading" && <p className={styles.empty}>Loading your APIs…</p>}
+
+        {status === "signedOut" && (
+          <p className={styles.empty}>You're signed out. Sign in again to see your APIs.</p>
+        )}
+
+        {status === "error" && (
+          <div className={styles.empty}>
+            <p>Your APIs couldn't be loaded.</p>
+            <button type="button" className="btn btn-ghost" onClick={reload}>
+              Try again
+            </button>
+          </div>
+        )}
+
+        {status === "ready" && visible.length === 0 && (
           <p className={styles.empty}>
             {apis.length === 0
               ? "No APIs yet. Click New API to configure your first one."

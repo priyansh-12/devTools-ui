@@ -1,6 +1,5 @@
 import { FiEdit2 } from "react-icons/fi";
 import { FaPlay } from "react-icons/fa6";
-import LastRun from "./LastRun";
 import styles from "./apiList.module.css";
 
 const ApiRow = ({ api, selected, onToggle, onEdit, onRun }) => {
@@ -18,16 +17,14 @@ const ApiRow = ({ api, selected, onToggle, onEdit, onRun }) => {
       <td>
         <div className={styles.apiName}>{api.name}</div>
         <div className={styles.endpoint}>
-          <span className={`${styles.method} ${styles[api.method.toLowerCase()]}`}>{api.method}</span>
-          <span className={styles.path}>{api.path}</span>
+          <span className={`${styles.method} ${styles[api.method.toLowerCase()] ?? ""}`}>{api.method}</span>
+          <span className={styles.path} title={api.endPoint}>{api.endPoint}</span>
         </div>
       </td>
       <td className={styles.project}>{api.project}</td>
-      <td>
-        <span className={styles.table}>{api.table}</span>
-      </td>
-      <td>
-        <LastRun passed={api.passed} total={api.total} when={api.lastRun} />
+      <td className={styles.load}>
+        {api.totalRequest ?? "—"} requests
+        <span className={styles.loadSub}>{api.concurrencyNumber ?? "—"} at a time</span>
       </td>
       <td>
         <div className={styles.actions}>

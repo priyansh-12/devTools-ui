@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaFloppyDisk } from 'react-icons/fa6';
 import { AuthContext } from '../../store/AuthContext';
 import { ProjectList } from '../../store/ProjectContext';
@@ -21,6 +21,7 @@ const ApiRunner = () => {
   const { user } = useContext(AuthContext);
   const { showProjectList, projectLists } = useContext(ProjectList);
   const toast = useToast();
+  const navigate = useNavigate();
 
   // The project picker needs the user's projects.
   useEffect(() => {
@@ -51,6 +52,7 @@ const ApiRunner = () => {
       }
 
       toast.success("API saved", `"${form.requestName.trim()}" was saved.`);
+      navigate("/apirunner");
     } catch (error) {
       console.error("Error saving the API:", error);
       toast.error("Unable to save the API", NETWORK_ERROR_MESSAGE);

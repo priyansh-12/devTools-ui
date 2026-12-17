@@ -104,11 +104,17 @@ Body (the `HttpRequest` entity; `project` and `users` carry only the id):
 - Any 2xx counts as saved. Errors are read like everywhere else (see Errors).
 - Expected status and Timeout are shown in the form but not sent yet: the entity has no columns for them.
 
+### `GET /http-request/get-configured-apis?userId={id}` — Live (API Runner list page)
+
+Returns an array of `HttpRequest` objects (same fields as above). The list reads:
+`id`, `requestName`, `httpType`, `endPoint`, `totalRequest`, `concurrencyNumber`, `isDeleted`
+(rows with `true` are hidden) and `project.projectName`.
+
 ## API Runner — Planned
 
 To be agreed before the Run screen is built. Draft of what the UI will need:
 
-- List the user's configured APIs (the API Runner list page): id, name, method, path, project, linked table, and the last run's passed / total and time. The page uses mock data in `src/pages/ApiList/apiList.mock.js` until this exists.
+- Last run results per API (passed / total, when), to show on the list page
 - Save a request config: method, URL, headers, body, auth, total requests, concurrency, timeout
 - Start a run, returning a run id right away (the run continues in the background)
 - Poll the run's progress: completed / failed / total
