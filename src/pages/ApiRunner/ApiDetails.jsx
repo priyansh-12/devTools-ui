@@ -22,8 +22,9 @@ const ApiDetails = ({ form, update, projects }) => {
           onChange={(e) => update("projectId", e.target.value)}
         >
           <option value="">{projects ? "Select a project" : "Loading projects…"}</option>
-          {(projects ?? []).map((project) => (
-            <option key={project.id} value={project.id}>
+          {(projects ?? []).map((project, index) => (
+            // A project without an id can't be linked; findProblem() explains why.
+            <option key={project.id ?? `missing-${index}`} value={project.id ?? `missing-${index}`}>
               {project.projectName}
             </option>
           ))}

@@ -75,7 +75,8 @@ Response `200`:
 ]
 ```
 
-`id` is used as the React list key and for navigating to a project later.
+`id` is required: it is the React list key, and the API Runner sends it as `project: { id }` when saving an API.
+Without it the Save API button stops with "This project has no id".
 
 ---
 
