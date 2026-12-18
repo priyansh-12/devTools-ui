@@ -84,23 +84,25 @@ Without it the Save API button stops with "This project has no id".
 
 ### `POST /http-request` — Used by the Save API button
 
-Body (the `HttpRequest` entity; `project` and `users` carry only the id):
+Body (the `HttpRequest` entity; `project` and `userId` carry only the id). Keys match the
+Java field names exactly, because that is how the backend's JSON is named (`RequestName`, `userId`):
 
 ```json
 {
-  "requestName": "Create order",
+  "RequestName": "Create order",
   "project": { "id": 3 },
   "endPoint": "https://api.shop.dev/orders",
   "httpType": "POST",
   "totalRequest": 500,
   "concurrencyNumber": 20,
-  "payload": "{ \"customerId\": \"orders.customer_id\" }",
+  "payload": "{\"customerId\":\"orders.customer_id\"}",
   "headers": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer tok123\"}",
   "isDeleted": false,
-  "users": { "id": 7 }
+  "userId": { "id": 7 }
 }
 ```
 
+- `payload` is the body as single-line JSON (the UI refuses to save a body that isn't valid JSON; empty is `""`).
 - `headers` is one JSON string. The Auth tab is folded into it (`Authorization: Bearer …` or `X-API-Key: …`).
 - Any 2xx counts as saved. Errors are read like everywhere else (see Errors).
 - Expected status and Timeout are shown in the form but not sent yet: the entity has no columns for them.
@@ -108,7 +110,7 @@ Body (the `HttpRequest` entity; `project` and `users` carry only the id):
 ### `GET /http-request/get-configured-apis?userId={id}` — Live (API Runner list page)
 
 Returns an array of `HttpRequest` objects (same fields as above). The list reads:
-`id`, `requestName`, `httpType`, `endPoint`, `totalRequest`, `concurrencyNumber`, `isDeleted`
+`id`, `RequestName` (or `requestName`), `httpType`, `endPoint`, `totalRequest`, `concurrencyNumber`, `isDeleted`
 (rows with `true` are hidden) and `project.projectName`.
 
 ## API Runner — Planned

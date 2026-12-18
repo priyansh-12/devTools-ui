@@ -32,6 +32,18 @@ const headersJson = (form) => {
   return JSON.stringify(headers);
 };
 
+// The body is sent as single-line JSON, e.g. {"customerId":"orders.customer_id"}.
+// Returns { payload } or { error } when the body isn't valid JSON. An empty body is "".
+export const compactPayload = (text) => {
+  const trimmed = text.trim();
+  if (!trimmed) return { payload: "" };
+  try {
+    return { payload: JSON.stringify(JSON.parse(trimmed)) };
+  } catch (error) {
+    return { error: error.message };
+  }
+};
+
 // Returns the first problem that stops the form from being saved, or null.
 export const findProblem = (form, user) => {
   if (!user) return "You're signed out. Sign in again to save.";
@@ -46,18 +58,22 @@ export const findProblem = (form, user) => {
   if (Number(form.concurrencyNumber) > Number(form.totalRequest)) {
     return "Concurrency can't be more than total requests.";
   }
+  const { error } = compactPayload(form.payload);
+  if (error) return `The JSON body isn't valid JSON (${error}).`;
   return null;
 };
 
+// Keys match the backend's HttpRequest fields exactly (its JSON uses the Java field
+// names, so "RequestName" and "userId" keep that casing).
 export const toHttpRequest = (form, user) => ({
-  requestName: form.requestName.trim(),
+  RequestName: form.requestName.trim(),
   project: { id: Number(form.projectId) },
   endPoint: form.endPoint.trim(),
   httpType: form.httpType,
   totalRequest: Number(form.totalRequest),
   concurrencyNumber: Number(form.concurrencyNumber),
-  payload: form.payload.trim(),
+  payload: compactPayload(form.payload).payload,
   headers: headersJson(form),
   isDeleted: false,
-  users: { id: user.id },
+  userId: { id: user.id },
 });
