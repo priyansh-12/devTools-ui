@@ -1,7 +1,8 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AuthContext } from "../../store/AuthContext";
 import { useToast } from "../../components/Toast/toastContext";
-import { apiUrl, readErrorMessage, NETWORK_ERROR_MESSAGE } from "../../api/client";
+import { NETWORK_ERROR_MESSAGE } from "../../api/client";
+import { fetchConfiguredApis } from "../../api/httpRequests";
 
 // Turns one HttpRequest from the backend into what the list shows.
 const toRow = (item) => ({
@@ -33,21 +34,12 @@ const useConfiguredApis = () => {
 
     inFlight.current = (async () => {
       try {
-        const response = await fetch(
-          apiUrl(`/http-request/get-configured-apis?userId=${user.id}`)
-        );
-        if (!response.ok) {
-          toast.error("Unable to load your APIs", await readErrorMessage(response));
-          setStatus("error");
-          return;
-        }
-        const data = await response.json();
-        const list = Array.isArray(data) ? data : [];
-        setApis(list.filter((item) => !item.isDeleted).map(toRow));
+        const list = await fetchConfiguredApis(user.id);
+        setApis(list.map(toRow));
         setStatus("ready");
       } catch (error) {
         console.error("Unable to load configured APIs:", error);
-        toast.error("Unable to load your APIs", NETWORK_ERROR_MESSAGE);
+        toast.error("Unable to load your APIs", error.fromBackend ? error.message : NETWORK_ERROR_MESSAGE);
         setStatus("error");
       } finally {
         inFlight.current = null;

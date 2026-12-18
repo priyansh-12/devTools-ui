@@ -19,6 +19,66 @@ export const EMPTY_FORM = {
   timeoutMs: "5000",
 };
 
+// ---------- Saved HttpRequest -> form (for editing) ----------
+
+const parseHeaders = (item) => {
+  if (item.headerMap && typeof item.headerMap === "object") return item.headerMap;
+  try {
+    const parsed = JSON.parse(item.headers || "{}");
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+};
+
+// Shows the saved one-line JSON body nicely indented again.
+const prettyPayload = (payload) => {
+  if (!payload) return "";
+  try {
+    return JSON.stringify(JSON.parse(payload), null, 2);
+  } catch {
+    return payload;
+  }
+};
+
+export const fromHttpRequest = (item) => {
+  const headers = { ...parseHeaders(item) };
+  let authType = EMPTY_FORM.authType;
+  let token = "";
+  const authKey = Object.keys(headers).find((key) => key.toLowerCase() === "authorization");
+  const apiKey = Object.keys(headers).find((key) => key.toLowerCase() === "x-api-key");
+  if (authKey && /^bearer\s+/i.test(headers[authKey])) {
+    token = headers[authKey].replace(/^bearer\s+/i, "");
+    delete headers[authKey];
+  } else if (apiKey) {
+    authType = "API key";
+    token = headers[apiKey];
+    delete headers[apiKey];
+  } else {
+    authType = "None";
+  }
+
+  const project = item.project ?? {};
+  return {
+    ...EMPTY_FORM,
+    requestName: item.RequestName ?? item.requestName ?? "",
+    projectId: String(project.id ?? project.Id ?? ""),
+    httpType: (item.httpType ?? "POST").toUpperCase(),
+    endPoint: item.endPoint ?? "",
+    payload: prettyPayload(item.payload),
+    headers: [
+      ...Object.entries(headers).map(([key, value]) => ({ key, value: String(value) })),
+      { key: "", value: "" },
+    ],
+    authType,
+    token,
+    totalRequest: String(item.totalRequest ?? EMPTY_FORM.totalRequest),
+    concurrencyNumber: String(item.concurrencyNumber ?? EMPTY_FORM.concurrencyNumber),
+  };
+};
+
+// ---------- Form -> HttpRequest (for saving) ----------
+
 // Headers are stored as one JSON string, e.g. {"Content-Type":"application/json"}.
 // The Auth tab is saved as a header too, because the entity has no auth column.
 const headersJson = (form) => {
@@ -65,7 +125,9 @@ export const findProblem = (form, user) => {
 
 // Keys match the backend's HttpRequest fields exactly (its JSON uses the Java field
 // names, so "RequestName" and "userId" keep that casing).
-export const toHttpRequest = (form, user) => ({
+// apiId is set when editing a saved API, so the backend updates that row.
+export const toHttpRequest = (form, user, apiId) => ({
+  ...(apiId ? { id: Number(apiId) } : {}),
   RequestName: form.requestName.trim(),
   project: { id: Number(form.projectId) },
   endPoint: form.endPoint.trim(),

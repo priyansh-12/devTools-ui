@@ -102,6 +102,7 @@ Java field names exactly, because that is how the backend's JSON is named (`Requ
 }
 ```
 
+- When editing a saved API (`/apirunner/{id}`), the body also has `"id": 4`, so `repository.save` updates that row instead of adding a new one.
 - `payload` is the body as single-line JSON (the UI refuses to save a body that isn't valid JSON; empty is `""`).
 - `headers` is one JSON string. The Auth tab is folded into it (`Authorization: Bearer …` or `X-API-Key: …`).
 - Any 2xx counts as saved. Errors are read like everywhere else (see Errors).
@@ -112,6 +113,7 @@ Java field names exactly, because that is how the backend's JSON is named (`Requ
 Returns an array of `HttpRequest` objects (same fields as above). The list reads:
 `id`, `RequestName` (or `requestName`), `httpType`, `endPoint`, `totalRequest`, `concurrencyNumber`, `isDeleted`
 (rows with `true` are hidden) and `project.projectName`.
+The edit screen reuses this response to fill the form (also `payload`, `headers` or `headerMap`, `project.id`).
 
 ## API Runner — Planned
 
