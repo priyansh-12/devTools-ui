@@ -137,3 +137,24 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Required fields */
+.required {
+  color: var(--rt);
+}
+
+.invalid,
+.invalid:focus {
+  border-color: var(--red);
+}
+
+.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(255, 107, 112, 0.2);
+}
+
+.error {
+  margin-top: 6px;
+  color: var(--rt);
+  font-size: 12px;
+  font-weight: 600;
+}

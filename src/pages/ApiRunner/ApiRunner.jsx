@@ -17,6 +17,8 @@ const ApiRunner = () => {
   const isReadOnly = activeTab === 1;
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  // Turns on the inline "required" messages after the first Save attempt.
+  const [triedSave, setTriedSave] = useState(false);
 
   const { user } = useContext(AuthContext);
   const { showProjectList, projectLists } = useContext(ProjectList);
@@ -32,6 +34,7 @@ const ApiRunner = () => {
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
 
   const saveApi = async () => {
+    setTriedSave(true);
     const problem = findProblem(form, user);
     if (problem) {
       toast.error("Can't save the API yet", problem);
@@ -81,7 +84,7 @@ const ApiRunner = () => {
       </header>
 
       <div className={styles.col}>
-        <ApiDetails form={form} update={update} projects={projectLists} />
+        <ApiDetails form={form} update={update} projects={projectLists} showErrors={triedSave} />
         <EndPointInput form={form} update={update} isReadOnly={isReadOnly} />
         <ApiConfigForm form={form} update={update} setForm={setForm} />
       </div>

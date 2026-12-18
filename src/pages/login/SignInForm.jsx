@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import styles from "./signupform.module.css";
 import { useContext, useRef, useState } from "react";
 import { AuthContext } from "../../store/AuthContext.jsx";
+import { displayName } from "../../store/displayName";
 import { apiUrl, readErrorMessage, NETWORK_ERROR_MESSAGE } from "../../api/client";
 import { useToast } from "../../components/Toast/toastContext";
 
@@ -39,7 +40,8 @@ const SignInForm = () => {
 
       const userData = await response.json();
       login(userData);
-      toast.success(`Welcome back${userData?.fullName ? `, ${userData.fullName}` : ""}!`);
+      const name = displayName(userData);
+      toast.success(`Welcome back${name ? `, ${name}` : ""}!`);
       navigate("/dashboard");
     } catch (err) {
       console.error("Sign in failed:", err);
