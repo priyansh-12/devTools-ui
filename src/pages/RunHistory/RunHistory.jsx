@@ -1,11 +1,11 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FaArrowLeft, FaPlay } from "react-icons/fa6";
-import { FiClock, FiEdit2, FiRefreshCw } from "react-icons/fi";
+import { FaArrowLeft } from "react-icons/fa6";
+import { FiClock, FiRefreshCw } from "react-icons/fi";
 import { AuthContext } from "../../store/AuthContext";
 import { useToast } from "../../components/Toast/toastContext";
 import { NETWORK_ERROR_MESSAGE } from "../../api/client";
-import { executeApi, fetchConfiguredApis, fetchExecutions } from "../../api/httpRequests";
+import { fetchConfiguredApis, fetchExecutions } from "../../api/httpRequests";
 import { columnsFor, formatValue, isStatusKey, labelFor, newestFirst, statusTone } from "./executionColumns";
 import styles from "./runHistory.module.css";
 
@@ -23,7 +23,6 @@ const RunHistory = () => {
   const [api, setApi] = useState(null);
   const [runs, setRuns] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ready | error
-  const [starting, setStarting] = useState(false);
 
   // Header: which API this history belongs to.
   useEffect(() => {
@@ -103,19 +102,6 @@ const RunHistory = () => {
     loadRuns();
   };
 
-  const runNow = async () => {
-    setStarting(true);
-    try {
-      await executeApi(apiId);
-      toast.success("Run started", api ? `"${api.name}" is running.` : undefined);
-      await loadRuns({ quiet: true });
-    } catch (error) {
-      toast.error("Unable to run the API", errorText(error));
-    } finally {
-      setStarting(false);
-    }
-  };
-
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -134,26 +120,15 @@ const RunHistory = () => {
             <p className={styles.subtitle}>Every run of this API, newest first.</p>
           )}
         </div>
-        <div className={styles.headerActions}>
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={retry}
-            disabled={status === "loading"}
-            aria-label="Refresh run history"
-            title="Refresh"
-          >
-            <FiRefreshCw />
-          </button>
-          <Link to={`/apirunner/${apiId}`} className={`btn btn-ghost ${styles.linkButton}`}>
-            <FiEdit2 />
-            Edit API
-          </Link>
-          <button type="button" className="btn btn-primary" onClick={runNow} disabled={starting}>
-            <FaPlay />
-            {starting ? "Starting…" : "Run now"}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={retry}
+          disabled={status === "loading"}
+        >
+          <FiRefreshCw className={status === "loading" ? styles.spinning : undefined} />
+          {status === "loading" ? "Refreshing…" : "Refresh"}
+        </button>
       </header>
 
       {status === "loading" && <p className={styles.note}>Loading the run history…</p>}
@@ -173,11 +148,9 @@ const RunHistory = () => {
             <FiClock />
           </span>
           <h2 className={styles.emptyTitle}>No runs yet</h2>
-          <p className={styles.emptyText}>Run this API and each run will be listed here.</p>
-          <button type="button" className="btn btn-primary" onClick={runNow} disabled={starting}>
-            <FaPlay />
-            Run your first test
-          </button>
+          <p className={styles.emptyText}>
+            Each run of this API will be listed here. Start a run from the API list, then refresh.
+          </p>
         </div>
       )}
 
