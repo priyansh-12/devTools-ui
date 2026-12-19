@@ -23,7 +23,9 @@ const MainLayout = () => {
       </aside>
 
       <main className={Styles.outlet}>
-        <Outlet />
+        <div className={Styles.outletInner}>
+          <Outlet />
+        </div>
       </main>
     </div>
   );

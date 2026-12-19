@@ -5,8 +5,7 @@
   min-height: 100vh;
   padding: 24px;
   background:
-    radial-gradient(circle at 15% 20%, rgba(122, 85, 255, 0.18), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(60, 197, 150, 0.1), transparent 40%),
+    radial-gradient(circle at 15% 20%, rgba(163, 230, 53, 0.22), transparent 45%),
     var(--bg);
 }
 
@@ -20,7 +19,7 @@
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 30px 80px rgba(20, 20, 20, 0.12);
 }
 
 /* Left: product pitch */
@@ -29,8 +28,8 @@
   flex-direction: column;
   gap: 18px;
   padding: 44px;
-  background: linear-gradient(160deg, #2b2167 0%, #1c1a3a 70%);
-  border-right: 1px solid var(--line);
+  background: var(--carbon);
+  color: var(--carbon-ink);
 }
 
 .describeTitle {
@@ -42,7 +41,7 @@
 }
 
 .describeSubtitle {
-  color: var(--muted);
+  color: var(--carbon-muted);
   font-size: 16px;
   line-height: 1.6;
 }
@@ -53,8 +52,8 @@
   margin-top: auto;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--ms);
-  color: var(--mt);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 13px;
   font-weight: 700;
 }
@@ -96,7 +95,6 @@
 
   .describeDiv {
     border-right: none;
-    border-bottom: 1px solid var(--line);
     padding: 32px;
   }
 

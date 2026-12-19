@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { FaArrowLeft, FaFloppyDisk, FaPlay } from 'react-icons/fa6';
 import { FiClock } from 'react-icons/fi';
 import { AuthContext } from '../../store/AuthContext';
@@ -14,7 +14,9 @@ import { executeApi, fetchConfiguredApis, isRunning } from '../../api/httpReques
 import styles from './ApiRunner.module.css';
 
 const ApiRunner = () => {
-  const [form, setForm] = useState(EMPTY_FORM);
+  // /apirunner/new?project=3 (from the Dashboard) starts with that project picked.
+  const [searchParams] = useSearchParams();
+  const [form, setForm] = useState(() => ({ ...EMPTY_FORM, projectId: searchParams.get('project') ?? '' }));
   // What the page is doing right now: null, "saving" or "running".
   const [busy, setBusy] = useState(null);
   // True when the backend says this saved API is in the middle of a run.

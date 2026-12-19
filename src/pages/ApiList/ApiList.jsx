@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { ProjectList } from "../../store/ProjectContext";
 import { useNavigate } from "react-router-dom";
 import { FiSearch, FiUpload } from "react-icons/fi";
 import { FaPlus, FaPlay } from "react-icons/fa6";
@@ -12,7 +13,25 @@ import styles from "./apiList.module.css";
 const ApiList = () => {
   const navigate = useNavigate();
   const toast = useToast();
-  const { apis, status, reload, refresh } = useConfiguredApis();
+  const { apis: rawApis, status, reload, refresh } = useConfiguredApis();
+  const { projectLists, showProjectList } = useContext(ProjectList);
+
+  // Some responses carry only the project id: take the name from the user's projects.
+  const apis = useMemo(
+    () =>
+      rawApis.map((api) => ({
+        ...api,
+        project:
+          api.project ??
+          projectLists?.find((project) => String(project.id) === String(api.projectId))?.projectName ??
+          "—",
+      })),
+    [rawApis, projectLists]
+  );
+  useEffect(() => {
+    if (!projectLists) showProjectList();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Ids whose Run was clicked and whose request to the backend hasn't answered yet.
   const [startingIds, setStartingIds] = useState(() => new Set());
   const [search, setSearch] = useState("");

@@ -135,3 +135,22 @@ To be agreed before the Run screen is built. Draft of what the UI will need:
 - Start a run, returning a run id right away (the run continues in the background)
 - Poll the run's progress: completed / failed / total
 - Get the run's results: status code counts, avg / p95 latency, requests per second, and a page of individual responses
+
+---
+
+## Dummy data still in the UI
+
+Every spot below shows a "Dummy data" tag in the app (hover it to see the endpoint it needs).
+The dummy values live in `src/dummy/dashboardDummy.js`; search the code for `DummyTag` to find each use.
+
+| Where | What | Needs |
+| --- | --- | --- |
+| Dashboard, "Runs this week" tile | count, change vs last week, 14-day trend | `GET /stats/runs?userId={id}&days=14` |
+| Dashboard, "Recent runs" | latest runs with passed / total and when | `GET /http-request/recent-runs?userId={id}` |
+| Dashboard, "Getting started" step 3 | whether the user has run an API | the recent runs endpoint above |
+| Dashboard, "Recent activity" | who did what, and when | `GET /activity?userId={id}` |
+| API form, "Linked table" | the `orders` chip | ER tables (ER Editor not built yet) |
+
+The other dashboard numbers are real: Projects (project list), Configured APIs and Running now
+(`get-configured-apis`), and the APIs per project in the projects table.
+

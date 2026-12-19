@@ -6,7 +6,7 @@
 
 .errorText {
   padding: 10px 12px;
-  border: 1px solid #5a2a36;
+  border: 1px solid #f5c2c4;
   border-radius: var(--radius-sm);
   background: var(--rs);
   color: var(--rt);

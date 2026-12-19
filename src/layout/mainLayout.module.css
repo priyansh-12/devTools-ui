@@ -14,8 +14,8 @@
   width: 240px;
   height: 100vh;
   padding: 28px 16px;
-  background: var(--card);
-  border-right: 1px solid var(--line);
+  background: var(--carbon);
+  color: var(--carbon-ink);
 }
 
 .logoWrap {
@@ -37,15 +37,15 @@
   gap: 12px;
   padding: 10px 12px;
   border-radius: 10px;
-  color: var(--muted);
+  color: var(--carbon-muted);
   font-size: 14px;
   font-weight: 600;
   transition: background 0.15s, color 0.15s;
 }
 
 .navLink:hover {
-  background: var(--track);
-  color: var(--ink);
+  background: var(--carbon-2);
+  color: var(--carbon-ink);
   text-decoration: none;
 }
 
@@ -56,14 +56,20 @@
 
 .active,
 .active:hover {
-  background: var(--vs);
-  color: var(--vt);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .outlet {
   flex: 1;
   min-width: 0;
   padding: 36px 40px 48px;
+}
+
+/* Keeps lines readable on very wide screens; fills normal screens. */
+.outletInner {
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 @media (max-width: 900px) {

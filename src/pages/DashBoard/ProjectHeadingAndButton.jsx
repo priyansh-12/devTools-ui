@@ -26,7 +26,7 @@ const ProjectHeadingAndButton = ({ setShowForm }) => {
   return (
     <div className={styles.sectionHeader}>
       <div className={styles.titleGroup}>
-        <h2 className={styles.yourProjects}>Your Projects</h2>
+        <h2 className={styles.sectionTitle}>Your Projects</h2>
         <button
           type="button"
           className={styles.refreshButton}

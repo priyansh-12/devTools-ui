@@ -10,7 +10,8 @@ const toRow = (item) => ({
   name: item.requestName ?? item.RequestName ?? "Untitled API",
   method: (item.httpType ?? "GET").toUpperCase(),
   endPoint: item.endPoint ?? "",
-  project: item.project?.projectName ?? "—",
+  projectId: item.project?.id ?? item.project?.Id ?? null,
+  project: item.project?.projectName ?? null, // null: look the name up by projectId
   totalRequest: item.totalRequest,
   concurrencyNumber: item.concurrencyNumber,
   running: isRunning(item.status),

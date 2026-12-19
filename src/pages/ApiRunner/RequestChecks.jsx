@@ -1,5 +1,6 @@
 import { FaLink } from "react-icons/fa6";
 import style from './RequestConfig.module.css';
+import DummyTag from "../../components/DummyTag/DummyTag";
 
 const NumberField = ({ id, label, value, onChange }) => (
   <div className={style.field}>
@@ -26,7 +27,9 @@ const RequestChecks = ({ form, update }) => {
         <NumberField id="to" label="Timeout (ms)" value={form.timeoutMs} onChange={(v) => update("timeoutMs", v)} />
       </div>
 
-      <span className={style.lab}>Linked table</span>
+      <span className={style.lab}>
+        Linked table <DummyTag api="ER tables (ER Editor isn't built yet)" />
+      </span>
       <span className={style.link}>
         <FaLink />
         orders

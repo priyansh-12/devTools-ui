@@ -5,7 +5,7 @@
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: inherit;
 }
 
 .logoIcon {
@@ -14,8 +14,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #9b7bff, var(--violet));
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 16px;
-  box-shadow: 0 6px 16px rgba(108, 71, 255, 0.35);
 }

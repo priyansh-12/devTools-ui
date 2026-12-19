@@ -15,11 +15,11 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px 14px 14px 16px;
-  background: var(--card-hover);
+  background: var(--card);
   border: 1px solid var(--line);
   border-left-width: 4px;
   border-radius: 12px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 32px rgba(20, 20, 20, 0.14);
   pointer-events: auto;
   animation: slideIn 0.2s ease-out;
 }
@@ -33,7 +33,7 @@
 }
 
 .info {
-  border-left-color: var(--violet);
+  border-left-color: var(--accent-strong);
 }
 
 .icon {
@@ -51,7 +51,7 @@
 }
 
 .info .icon {
-  color: var(--vt);
+  color: var(--accent-text);
 }
 
 .text {

@@ -5,39 +5,60 @@
  */
 
 :root {
+  /* Theme: Carbon + Lime. A light page, a near-black sidebar and dark hero cards,
+     with an electric lime accent. */
+
   /* Surfaces */
-  --bg: #13112a;          /* page background */
-  --card: #1c1a3a;        /* cards, panels, sidebar */
-  --card-hover: #221f45;
-  --code: #161433;        /* inputs, code areas */
-  --line: #2d2a4f;        /* borders */
-  --track: #2a2750;       /* subtle fills */
+  --bg: #f4f3ef;          /* page background (warm off-white) */
+  --card: #ffffff;        /* cards, panels */
+  --card-hover: #f8f8f4;
+  --code: #fafaf7;        /* inputs, code areas */
+  --line: #e4e3dc;        /* borders */
+  --line-strong: #cfcec6; /* hovered borders */
+  --track: #ecebe5;       /* subtle fills, progress tracks */
 
   /* Text */
-  --ink: #edebff;         /* primary text */
-  --muted: #a4a2c0;       /* secondary text */
+  --ink: #161616;         /* primary text */
+  --muted: #6b6a63;       /* secondary text */
 
-  /* Accents */
-  --violet: #7a55ff;
-  --violet-hover: #6a45ef;
-  --vs: #2b2560;          /* violet soft background */
-  --vt: #b9a8ff;          /* violet text */
-  --mint: #3cc596;
-  --ms: #16352e;
-  --mt: #6fe0b8;
-  --red: #ff6b70;
-  --rs: #3a1c26;
-  --rt: #ff9a9e;
-  --amber: #f5b14c;
-  --as: #3a2e1a;
+  /* Carbon: sidebar and dark feature cards */
+  --carbon: #141414;
+  --carbon-2: #222222;    /* hover / raised on carbon */
+  --carbon-line: #2e2e2e;
+  --carbon-ink: #f4f4f0;
+  --carbon-muted: #a3a39b;
+
+  /* Lime accent */
+  --accent: #a3e635;          /* buttons, active nav, highlights */
+  --accent-hover: #94d82d;
+  --on-accent: #141414;       /* text on lime */
+  --accent-soft: #eef8dc;     /* tinted backgrounds */
+  --accent-text: #3f6212;     /* lime-family text that reads on white */
+  --accent-strong: #2f5512;   /* dark green buttons */
+  --focus: rgba(132, 204, 22, 0.35);
+
+  /* Status colours: X = solid, Xs = soft background, Xt = text */
+  --mint: #22a55b;
+  --ms: #e6f6ec;
+  --mt: #157a3f;
+  --red: #e5484d;
+  --rs: #fdecec;
+  --rt: #b42328;
+  --amber: #e8a317;
+  --as: #fdf3e0;
+  --at: #9a5b06;
+  --blue: #2f6fea;
+  --bs: #e8effd;
+  --bt: #1d4fc2;
 
   /* Shape & type */
   --radius-sm: 10px;
   --radius: 16px;
+  --shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.06);
   --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -67,7 +88,7 @@ h1, h2, h3, h4, h5, h6, p {
 }
 
 a {
-  color: var(--vt);
+  color: var(--accent-text);
   text-decoration: none;
 }
 
@@ -98,12 +119,12 @@ textarea {
 }
 
 .input::placeholder {
-  color: #6e6c8c;
+  color: #9b9a92;
 }
 
 .input:focus {
-  border-color: var(--violet);
-  box-shadow: 0 0 0 3px rgba(122, 85, 255, 0.2);
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px var(--focus);
 }
 
 .input-mono {
@@ -146,17 +167,17 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--violet);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(108, 71, 255, 0.28);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 4px 12px rgba(132, 204, 22, 0.3);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--violet-hover);
+  background: var(--accent-hover);
 }
 
 .btn-ghost {
-  background: transparent;
+  background: var(--card);
   border-color: var(--line);
   color: var(--ink);
 }
@@ -175,4 +196,18 @@ textarea {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

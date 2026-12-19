@@ -117,7 +117,7 @@
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--violet);
+  accent-color: var(--accent-strong);
   cursor: pointer;
 }
 
@@ -141,9 +141,9 @@
 }
 
 .get { background: var(--ms); color: var(--mt); }
-.post { background: var(--vs); color: var(--vt); }
-.put { background: var(--as); color: var(--amber); }
-.patch { background: #172b45; color: #5aa9ff; }
+.post { background: var(--accent-soft); color: var(--accent-text); }
+.put { background: var(--as); color: var(--at); }
+.patch { background: var(--bs); color: var(--bt); }
 .delete { background: var(--rs); color: var(--rt); }
 
 .path {
@@ -212,9 +212,9 @@
 .runButton {
   gap: 8px;
   padding: 0 14px;
-  border: 1px solid #4a3f8f;
-  background: var(--vs);
-  color: var(--ink);
+  border: 1px solid transparent;
+  background: var(--carbon);
+  color: var(--carbon-ink);
 }
 
 .runButton:disabled {
@@ -223,7 +223,7 @@
 }
 
 .runButton:hover:not(:disabled) {
-  background: #352d75;
+  background: var(--carbon-2);
 }
 
 .playIcon {
@@ -249,7 +249,7 @@
   padding: 0 14px;
   border-radius: 10px;
   background: var(--as);
-  color: var(--amber);
+  color: var(--at);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
