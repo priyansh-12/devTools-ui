@@ -125,11 +125,20 @@ Starts a run of a saved API. Any 2xx counts as started (the text reply is not sh
 errors are read like everywhere else. On the create/edit form, Run saves the form first
 (so a new API gets its id from the save response) and then calls this.
 
+### `GET /execution-masters/get-executions?requestId={id}` — Live (Run history page)
+
+Returns an array of runs (execution masters) of one saved API. The Run history page
+(`/apirunner/{id}/history`) shows them newest first (by `id`). Its columns come from the plain
+fields of each run (nested objects are skipped), so new fields appear without UI changes:
+`id` is shown as "Run #12", any field with "status" in its name becomes a coloured chip
+(`IN_PROGRESS` amber, `COMPLETED`/`SUCCESS` green, `FAILED`/`ERROR` red), and ISO dates are
+formatted. While any run is in progress the page re-checks every 5 seconds.
+Opening one run's individual results is planned next.
+
 ## API Runner — Planned
 
 To be agreed before the Run screen is built. Draft of what the UI will need:
 
-- Run history of one API, for `/apirunner/{id}/history` (the page shows an empty state until this exists). Suggested: `GET /http-request/run-history?httpRequestId={id}` returning, newest first, each run's id, start / end time, status, total, passed, failed, avg latency
 - Last run results per API (passed / total, when), to show on the list page
 - Save a request config: method, URL, headers, body, auth, total requests, concurrency, timeout
 - Start a run, returning a run id right away (the run continues in the background)

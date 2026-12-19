@@ -41,3 +41,18 @@ const RUNNING_STATUSES = ["RUNNING", "IN_PROGRESS", "IN_PROCESS", "PROCESSING", 
 export const isRunning = (status) =>
   typeof status === "string" &&
   RUNNING_STATUSES.includes(status.trim().toUpperCase().replace(/[\s-]+/g, "_"));
+
+/**
+ * GET /execution-masters/get-executions?requestId={id}
+ * The runs ("execution masters") of one saved API. Resolves to an array.
+ */
+export const fetchExecutions = async (requestId) => {
+  const response = await fetch(apiUrl(`/execution-masters/get-executions?requestId=${requestId}`));
+  if (!response.ok) {
+    const error = new Error(await readErrorMessage(response));
+    error.fromBackend = true;
+    throw error;
+  }
+  const data = await response.json();
+  return Array.isArray(data) ? data : [];
+};
