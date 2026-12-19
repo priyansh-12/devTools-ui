@@ -113,12 +113,23 @@ Java field names exactly, because that is how the backend's JSON is named (`Requ
 Returns an array of `HttpRequest` objects (same fields as above). The list reads:
 `id`, `RequestName` (or `requestName`), `httpType`, `endPoint`, `totalRequest`, `concurrencyNumber`, `isDeleted`
 (rows with `true` are hidden) and `project.projectName`.
+Each item may also have `status`: a running value (`RUNNING`, `IN_PROGRESS`, `IN_PROCESS`,
+`PROCESSING` or `STARTED`, any case) while a run is in progress, and `null` otherwise. Running
+APIs show "Running…" instead of the Run button, and the list re-checks every 5 seconds while
+any API is running.
 The edit screen reuses this response to fill the form (also `payload`, `headers` or `headerMap`, `project.id`).
+
+### `PATCH /http-request/execute-api/{httpRequestId}` — Used by the Run buttons
+
+Starts a run of a saved API. Any 2xx counts as started (the text reply is not shown);
+errors are read like everywhere else. On the create/edit form, Run saves the form first
+(so a new API gets its id from the save response) and then calls this.
 
 ## API Runner — Planned
 
 To be agreed before the Run screen is built. Draft of what the UI will need:
 
+- Run history of one API, for `/apirunner/{id}/history` (the page shows an empty state until this exists). Suggested: `GET /http-request/run-history?httpRequestId={id}` returning, newest first, each run's id, start / end time, status, total, passed, failed, avg latency
 - Last run results per API (passed / total, when), to show on the list page
 - Save a request config: method, URL, headers, body, auth, total requests, concurrency, timeout
 - Start a run, returning a run id right away (the run continues in the background)

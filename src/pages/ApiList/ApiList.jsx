@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { FiSearch, FiUpload } from "react-icons/fi";
 import { FaPlus, FaPlay } from "react-icons/fa6";
 import { useToast } from "../../components/Toast/toastContext";
+import { NETWORK_ERROR_MESSAGE } from "../../api/client";
+import { executeApi } from "../../api/httpRequests";
 import ApiRow from "./ApiRow";
 import useConfiguredApis from "./useConfiguredApis";
 import styles from "./apiList.module.css";
@@ -10,7 +12,9 @@ import styles from "./apiList.module.css";
 const ApiList = () => {
   const navigate = useNavigate();
   const toast = useToast();
-  const { apis, status, reload } = useConfiguredApis();
+  const { apis, status, reload, refresh } = useConfiguredApis();
+  // Ids whose Run was clicked and whose request to the backend hasn't answered yet.
+  const [startingIds, setStartingIds] = useState(() => new Set());
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState(() => new Set());
 
@@ -42,13 +46,41 @@ const ApiList = () => {
     });
   };
 
-  // TODO: call the backend's run endpoint once it exists.
-  const runApis = (list) => {
-    const what = list.length === 1 ? `"${list[0].name}"` : `${list.length} APIs`;
-    toast.info(`Run ${what}`, "Running isn't connected to the backend yet.");
+  const runApis = async (list) => {
+    const toRun = list.filter((api) => !api.running && !startingIds.has(api.id));
+    if (toRun.length === 0) return;
+
+    setStartingIds((current) => new Set([...current, ...toRun.map((api) => api.id)]));
+    const results = await Promise.allSettled(toRun.map((api) => executeApi(api.id)));
+    setStartingIds((current) => {
+      const next = new Set(current);
+      toRun.forEach((api) => next.delete(api.id));
+      return next;
+    });
+
+    const failed = results
+      .map((result, index) => ({ result, api: toRun[index] }))
+      .filter(({ result }) => result.status === "rejected");
+    const started = toRun.length - failed.length;
+
+    if (started > 0) {
+      toast.success(
+        "Run started",
+        started === 1 && toRun.length === 1 ? `"${toRun[0].name}" is running.` : `${started} APIs are running.`
+      );
+    }
+    failed.forEach(({ result, api }) => {
+      const reason = result.reason?.fromBackend ? result.reason.message : NETWORK_ERROR_MESSAGE;
+      toast.error(`Unable to run "${api.name}"`, reason);
+    });
+
+    setSelectedIds(new Set());
+    // Pick up the "running" status from the backend.
+    await refresh();
   };
 
   const selectedApis = apis.filter((api) => selectedIds.has(api.id));
+  const selectedRunnable = selectedApis.filter((api) => !api.running);
 
   return (
     <div className={styles.page}>
@@ -87,10 +119,15 @@ const ApiList = () => {
             onChange={(event) => setSearch(event.target.value)}
           />
         </label>
-        {selectedApis.length > 0 && (
-          <button type="button" className="btn btn-primary" onClick={() => runApis(selectedApis)}>
+        {selectedRunnable.length > 0 && (
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => runApis(selectedRunnable)}
+            disabled={startingIds.size > 0}
+          >
             <FaPlay />
-            Run {selectedApis.length} selected
+            Run {selectedRunnable.length} selected
           </button>
         )}
       </div>
@@ -125,7 +162,9 @@ const ApiList = () => {
                 api={api}
                 selected={selectedIds.has(api.id)}
                 onToggle={toggleOne}
+                starting={startingIds.has(api.id)}
                 onEdit={(item) => navigate(`/apirunner/${item.id}`)}
+                onHistory={(item) => navigate(`/apirunner/${item.id}/history`)}
                 onRun={runApis}
               />
             ))}

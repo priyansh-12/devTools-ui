@@ -1,23 +1,24 @@
 import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { FaArrowLeft, FaFloppyDisk } from 'react-icons/fa6';
+import { FaArrowLeft, FaFloppyDisk, FaPlay } from 'react-icons/fa6';
+import { FiClock } from 'react-icons/fi';
 import { AuthContext } from '../../store/AuthContext';
 import { ProjectList } from '../../store/ProjectContext';
 import { useToast } from '../../components/Toast/toastContext';
 import { apiUrl, readErrorMessage, NETWORK_ERROR_MESSAGE } from '../../api/client';
 import ApiConfigForm from './ApiConfigForm';
-import ApiConfigFormHeader from './ApiConfigFormHeader';
 import ApiDetails from './ApiDetails';
 import EndPointInput from './EndPointInput';
 import { EMPTY_FORM, findProblem, fromHttpRequest, toHttpRequest } from './requestForm';
-import { fetchConfiguredApis } from '../../api/httpRequests';
+import { executeApi, fetchConfiguredApis, isRunning } from '../../api/httpRequests';
 import styles from './ApiRunner.module.css';
 
 const ApiRunner = () => {
-  const [activeTab, setActiveTab] = useState(2);
-  const isReadOnly = activeTab === 1;
   const [form, setForm] = useState(EMPTY_FORM);
-  const [saving, setSaving] = useState(false);
+  // What the page is doing right now: null, "saving" or "running".
+  const [busy, setBusy] = useState(null);
+  // True when the backend says this saved API is in the middle of a run.
+  const [alreadyRunning, setAlreadyRunning] = useState(false);
   // Turns on the inline "required" messages after the first Save attempt.
   const [triedSave, setTriedSave] = useState(false);
 
@@ -43,6 +44,7 @@ const ApiRunner = () => {
           return;
         }
         setForm(fromHttpRequest(saved));
+        setAlreadyRunning(isRunning(saved.status));
       })
       .catch((error) => {
         if (cancelled) return;
@@ -65,15 +67,16 @@ const ApiRunner = () => {
 
   const update = (field, value) => setForm((current) => ({ ...current, [field]: value }));
 
-  const saveApi = async () => {
+  // Saves the form (create, or update when editing). Resolves to the saved API's id,
+  // or null when it couldn't be saved (the reason is shown as a snackbar).
+  const persist = async () => {
     setTriedSave(true);
     const problem = findProblem(form, user);
     if (problem) {
       toast.error("Can't save the API yet", problem);
-      return;
+      return null;
     }
 
-    setSaving(true);
     try {
       const response = await fetch(apiUrl("/http-request"), {
         method: "POST",
@@ -83,21 +86,61 @@ const ApiRunner = () => {
 
       if (!response.ok) {
         toast.error("Unable to save the API", await readErrorMessage(response));
-        return;
+        return null;
       }
 
-      toast.success(
-        isEditing ? "API updated" : "API saved",
-        `"${form.requestName.trim()}" was ${isEditing ? "updated" : "saved"}.`
-      );
-      navigate("/apirunner");
+      if (apiId) return apiId;
+      // New API: the backend answers with the saved HttpRequest, which has its new id.
+      const saved = await response.json().catch(() => null);
+      const newId = saved?.id ?? saved?.Id;
+      if (newId == null) {
+        toast.error("Saved, but can't run it from here", "The backend didn't send back the new API's id.");
+        return null;
+      }
+      return newId;
     } catch (error) {
       console.error("Error saving the API:", error);
       toast.error("Unable to save the API", NETWORK_ERROR_MESSAGE);
-    } finally {
-      setSaving(false);
+      return null;
     }
   };
+
+  const saveApi = async () => {
+    setBusy("saving");
+    const id = await persist();
+    setBusy(null);
+    if (id == null) return;
+
+    toast.success(
+      isEditing ? "API updated" : "API saved",
+      `"${form.requestName.trim()}" was ${isEditing ? "updated" : "saved"}.`
+    );
+    navigate("/apirunner");
+  };
+
+  // Run always saves first, so the run uses exactly what is on screen.
+  const runApi = async () => {
+    setBusy("running");
+    const id = await persist();
+    if (id == null) {
+      setBusy(null);
+      return;
+    }
+    try {
+      await executeApi(id);
+      toast.success("Run started", `"${form.requestName.trim()}" is running.`);
+      navigate("/apirunner");
+    } catch (error) {
+      console.error("Error starting the run:", error);
+      toast.error("Unable to run the API", error.fromBackend ? error.message : NETWORK_ERROR_MESSAGE);
+      // A new API is saved by now even though the run failed: continue on its edit page.
+      if (!apiId) navigate(`/apirunner/${id}`, { replace: true });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const disabled = busy !== null || loadingApi;
 
   return (
     <div className={styles.page}>
@@ -112,10 +155,26 @@ const ApiRunner = () => {
           </p>
         </div>
         <div className={styles.headerActions}>
-          <ApiConfigFormHeader setActiveTab={setActiveTab} activeTab={activeTab} />
-          <button type="button" className="btn btn-primary" onClick={saveApi} disabled={saving || loadingApi}>
+          {isEditing && (
+            <Link to={`/apirunner/${apiId}/history`} className={`btn btn-ghost ${styles.linkButton}`}>
+              <FiClock />
+              Run history
+            </Link>
+          )}
+          {alreadyRunning ? (
+            <span className={styles.runningChip} role="status">
+              <span className={styles.pulse} aria-hidden="true" />
+              Running…
+            </span>
+          ) : (
+            <button type="button" className="btn btn-ghost" onClick={runApi} disabled={disabled}>
+              <FaPlay />
+              {busy === "running" ? "Starting…" : "Run"}
+            </button>
+          )}
+          <button type="button" className="btn btn-primary" onClick={saveApi} disabled={disabled}>
             <FaFloppyDisk />
-            {saving ? "Saving…" : isEditing ? "Save changes" : "Save API"}
+            {busy === "saving" ? "Saving…" : isEditing ? "Save changes" : "Save API"}
           </button>
         </div>
       </header>
@@ -124,7 +183,7 @@ const ApiRunner = () => {
 
       <div className={styles.col} style={loadingApi ? { display: "none" } : undefined}>
         <ApiDetails form={form} update={update} projects={projectLists} showErrors={triedSave} />
-        <EndPointInput form={form} update={update} isReadOnly={isReadOnly} />
+        <EndPointInput form={form} update={update} />
         <ApiConfigForm form={form} update={update} setForm={setForm} />
       </div>
     </div>

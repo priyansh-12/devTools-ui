@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AuthContext } from "../../store/AuthContext";
 import { useToast } from "../../components/Toast/toastContext";
 import { NETWORK_ERROR_MESSAGE } from "../../api/client";
-import { fetchConfiguredApis } from "../../api/httpRequests";
+import { fetchConfiguredApis, isRunning } from "../../api/httpRequests";
 
 // Turns one HttpRequest from the backend into what the list shows.
 const toRow = (item) => ({
@@ -13,7 +13,11 @@ const toRow = (item) => ({
   project: item.project?.projectName ?? "—",
   totalRequest: item.totalRequest,
   concurrencyNumber: item.concurrencyNumber,
+  running: isRunning(item.status),
 });
+
+// While any API is running, the list re-checks the backend this often.
+const POLL_MS = 5000;
 
 /**
  * Loads the APIs the signed-in user has configured:
@@ -52,13 +56,22 @@ const useConfiguredApis = () => {
     fetchApis();
   }, [fetchApis]);
 
+  // Keep the "Running" labels current: re-fetch quietly while anything is running.
+  const anyRunning = apis.some((api) => api.running);
+  useEffect(() => {
+    if (!anyRunning) return;
+    const timer = setInterval(fetchApis, POLL_MS);
+    return () => clearInterval(timer);
+  }, [anyRunning, fetchApis]);
+
   const reload = () => {
     setStatus("loading");
     return fetchApis();
   };
 
   // Not signed in (e.g. the page was refreshed): nothing to load.
-  return { apis, status: user ? status : "signedOut", reload };
+  // refresh: re-fetch without showing the loading state (e.g. after starting a run).
+  return { apis, status: user ? status : "signedOut", reload, refresh: fetchApis };
 };
 
 export default useConfiguredApis;

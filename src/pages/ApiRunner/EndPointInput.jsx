@@ -2,13 +2,12 @@ import style from './EndPointInput.module.css';
 
 const METHODS = ["POST", "GET", "PUT", "PATCH", "DELETE"];
 
-const EndPointInput = ({ form, update, isReadOnly }) => {
+const EndPointInput = ({ form, update }) => {
   return (
     <div className={`card ${style.url}`}>
       <select
         aria-label="Method"
-        disabled={isReadOnly}
-        className={`${style.method} ${isReadOnly ? style.readOnly : ""}`}
+        className={style.method}
         value={form.httpType}
         onChange={(e) => update("httpType", e.target.value)}
       >
@@ -21,8 +20,7 @@ const EndPointInput = ({ form, update, isReadOnly }) => {
         id="url"
         placeholder="https://api.shop.dev/orders"
         aria-label="Request URL"
-        readOnly={isReadOnly}
-        className={`${style.urlInput} ${isReadOnly ? style.readOnly : ""}`}
+        className={style.urlInput}
         value={form.endPoint}
         onChange={(e) => update("endPoint", e.target.value)}
       />

@@ -4,6 +4,7 @@ import Dashboard from '../pages/DashBoard/DashBoard'
 import MainLayout from '../layout/MainLayout'
 import ApiRunner from '../pages/ApiRunner/ApiRunner'
 import ApiList from '../pages/ApiList/ApiList'
+import RunHistory from '../pages/RunHistory/RunHistory'
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
           <Route path="/apirunner" element={<ApiList />} />
           <Route path="/apirunner/new" element={<ApiRunner />} />
           <Route path="/apirunner/:apiId" element={<ApiRunner />} />
+          <Route path="/apirunner/:apiId/history" element={<RunHistory />} />
         </Route>
 
         {/* Default page */}

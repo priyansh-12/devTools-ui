@@ -37,16 +37,3 @@
   font-family: var(--mono);
   font-size: 13px;
 }
-
-/* Run tab: the request is shown read-only */
-.readOnly {
-  background: transparent;
-  border-color: transparent;
-  cursor: default;
-  appearance: none;
-}
-
-.readOnly:focus {
-  border-color: transparent;
-  box-shadow: none;
-}

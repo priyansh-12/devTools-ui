@@ -16,3 +16,28 @@ export const fetchConfiguredApis = async (userId) => {
   const data = await response.json();
   return (Array.isArray(data) ? data : []).filter((item) => !item.isDeleted);
 };
+
+/**
+ * PATCH /http-request/execute-api/{httpRequestId}
+ * Starts a run of a saved API. Resolves to the backend's text reply.
+ * Throws like fetchConfiguredApis on failure.
+ */
+export const executeApi = async (httpRequestId) => {
+  const response = await fetch(apiUrl(`/http-request/execute-api/${httpRequestId}`), {
+    method: "PATCH",
+  });
+  if (!response.ok) {
+    const error = new Error(await readErrorMessage(response));
+    error.fromBackend = true;
+    throw error;
+  }
+  return (await response.text()).trim();
+};
+
+// The backend sends a run status on each API: a "running" value while a run is in
+// progress, and null otherwise.
+const RUNNING_STATUSES = ["RUNNING", "IN_PROGRESS", "IN_PROCESS", "PROCESSING", "STARTED"];
+
+export const isRunning = (status) =>
+  typeof status === "string" &&
+  RUNNING_STATUSES.includes(status.trim().toUpperCase().replace(/[\s-]+/g, "_"));
