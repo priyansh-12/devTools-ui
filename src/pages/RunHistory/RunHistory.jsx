@@ -111,11 +111,15 @@ const RunHistory = () => {
           </Link>
           <h1 className={styles.title}>Run history</h1>
           {api ? (
-            <p className={styles.subtitle}>
-              {api.name}
-              <span className={styles.method}>{api.method}</span>
-              <span className={styles.endpoint}>{api.endPoint}</span>
-            </p>
+            <div className={styles.apiMeta}>
+              <span className={styles.apiName}>{api.name}</span>
+              <span className={styles.request} title={api.endPoint}>
+                <span className={`${styles.method} ${styles[api.method.toLowerCase()] ?? ""}`}>
+                  {api.method}
+                </span>
+                <span className={styles.endpoint}>{api.endPoint}</span>
+              </span>
+            </div>
           ) : (
             <p className={styles.subtitle}>Every run of this API, newest first.</p>
           )}
