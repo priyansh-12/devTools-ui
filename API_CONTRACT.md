@@ -133,7 +133,29 @@ fields of each run (nested objects are skipped), so new fields appear without UI
 `id` is shown as "Run #12", any field with "status" in its name becomes a coloured chip
 (`IN_PROGRESS` amber, `COMPLETED`/`SUCCESS` green, `FAILED`/`ERROR` red), and ISO dates are
 formatted. While any run is in progress the page re-checks every 5 seconds.
-Opening one run's individual results is planned next.
+Clicking a run (or its "View hits" button) opens the run's individual results, below.
+
+### `GET /execution-logs?executionId={runId}` — Planned (path not agreed; the UI uses dummy data)
+
+Every hit of one run, for the "every hit" popup / side panel on the Run history page.
+Shape (`ExecutionLogsDetailWrapper`):
+
+```json
+{
+  "request": "{\"customerId\":42}",
+  "header": "{\"Content-Type\":\"application/json\"}",
+  "logsWrapper": [
+    { "sno": 1, "executionTime": 147, "response": "{\"id\":\"ord_1a08\"}" }
+  ]
+}
+```
+
+- `request` and `header` are the body and headers sent (the same for every hit of the run).
+  `header` as a JSON object string is shown as a key / value table, anything else as text.
+- `executionTime` is read as milliseconds.
+- The UI is wired in `src/pages/RunHistory/HitsDialog.jsx` (`loadLogs`): swap the dummy call
+  for the real fetch once the path is fixed.
+- Useful later: a per-hit HTTP `statusCode` and a timestamp.
 
 ## API Runner — Planned
 
@@ -158,6 +180,7 @@ The dummy values live in `src/dummy/dashboardDummy.js`; search the code for `Dum
 | Dashboard, "Recent runs" | latest runs with passed / total and when | `GET /http-request/recent-runs?userId={id}` |
 | Dashboard, "Getting started" step 3 | whether the user has run an API | the recent runs endpoint above |
 | Dashboard, "Recent activity" | who did what, and when | `GET /activity?userId={id}` |
+| Run history, "every hit" panel | each hit's response and time, plus the run's request and headers | `GET /execution-logs?executionId={runId}` (path not agreed) |
 | API form, "Linked table" | the `orders` chip | ER tables (ER Editor not built yet) |
 
 The other dashboard numbers are real: Projects (project list), Configured APIs and Running now

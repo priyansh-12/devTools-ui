@@ -7,6 +7,7 @@ import { useToast } from "../../components/Toast/toastContext";
 import { NETWORK_ERROR_MESSAGE } from "../../api/client";
 import { fetchConfiguredApis, fetchExecutions } from "../../api/httpRequests";
 import { columnsFor, formatValue, isStatusKey, labelFor, newestFirst, statusTone } from "./executionColumns";
+import HitsDialog from "./HitsDialog";
 import styles from "./runHistory.module.css";
 
 // While a run is in progress, the list re-checks the backend this often.
@@ -23,6 +24,7 @@ const RunHistory = () => {
   const [api, setApi] = useState(null);
   const [runs, setRuns] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ready | error
+  const [openRun, setOpenRun] = useState(null); // the run whose hits are shown
 
   // Header: which API this history belongs to.
   useEffect(() => {
@@ -97,6 +99,8 @@ const RunHistory = () => {
     return () => clearInterval(timer);
   }, [anyRunning, loadRuns]);
 
+  const closeHits = useCallback(() => setOpenRun(null), []);
+
   const retry = () => {
     setStatus("loading");
     loadRuns();
@@ -163,6 +167,7 @@ const RunHistory = () => {
           <div className={styles.tableHeader}>
             <h2 className={styles.tableTitle}>
               {runs.length} {runs.length === 1 ? "run" : "runs"}
+              <span className={styles.tableHint}>Click a run to see every hit</span>
             </h2>
             {anyRunning && <span className={styles.live}>Updating every 5 s</span>}
           </div>
@@ -173,11 +178,16 @@ const RunHistory = () => {
                   {columns.map((key) => (
                     <th key={key}>{labelFor(key)}</th>
                   ))}
+                  <th className={styles.alignRight}>Details</th>
                 </tr>
               </thead>
               <tbody>
                 {runs.map((run, index) => (
-                  <tr key={run.id ?? run.Id ?? index}>
+                  <tr
+                    key={run.id ?? run.Id ?? index}
+                    className={styles.clickableRow}
+                    onClick={() => setOpenRun({ id: run.id ?? run.Id })}
+                  >
                     {columns.map((key) => (
                       <td key={key} className={/^id$/i.test(key) ? styles.idCell : undefined}>
                         {isStatusKey(key) && run[key] != null ? (
@@ -192,6 +202,18 @@ const RunHistory = () => {
                         )}
                       </td>
                     ))}
+                    <td className={styles.alignRight}>
+                      <button
+                        type="button"
+                        className={styles.viewButton}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setOpenRun({ id: run.id ?? run.Id });
+                        }}
+                      >
+                        View hits
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -199,6 +221,8 @@ const RunHistory = () => {
           </div>
         </section>
       )}
+
+      {openRun && <HitsDialog run={openRun} api={api} onClose={closeHits} />}
     </div>
   );
 };

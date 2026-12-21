@@ -255,3 +255,34 @@
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+.tableHint {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alignRight {
+  text-align: right !important;
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.viewButton {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--carbon);
+  color: var(--carbon-ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.viewButton:hover {
+  background: var(--carbon-2);
+}
