@@ -1,7 +1,8 @@
 /*
  * DUMMY DATA for the "every hit" view of one run, shaped like the backend's
  * ExecutionLogsDetailWrapper:
- *   { request: String, header: String, logsWrapper: [{ response: String, sno: Integer, executionTime: Long }] }
+ *   { request: String, header: String, status: String, url: String, totalExecutionTime: Long,
+ *     logsWrapper: [{ response: String, sno: Integer, executionTime: Long }] }
  * Replace dummyExecutionLogs() with the real call once the endpoint exists.
  */
 
@@ -30,6 +31,9 @@ export const dummyExecutionLogs = (runId) => {
   return {
     request: JSON.stringify({ customerId: "orders.customer_id", items: [{ sku: "TSHIRT-01", qty: 2 }] }),
     header: JSON.stringify({ "Content-Type": "application/json", Authorization: "Bearer eyJhbGciOiJIUzI1NiJ9.dummy" }),
+    status: "COMPLETED",
+    url: "https://api.shop.dev/orders",
+    totalExecutionTime: logsWrapper.reduce((sum, log) => sum + log.executionTime, 0),
     logsWrapper,
   };
 };

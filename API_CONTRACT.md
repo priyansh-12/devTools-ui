@@ -144,6 +144,9 @@ Shape (`ExecutionLogsDetailWrapper`):
 {
   "request": "{\"customerId\":42}",
   "header": "{\"Content-Type\":\"application/json\"}",
+  "status": "COMPLETED",
+  "url": "https://api.shop.dev/orders",
+  "totalExecutionTime": 25840,
   "logsWrapper": [
     { "sno": 1, "executionTime": 147, "response": "{\"id\":\"ord_1a08\"}" }
   ]
@@ -152,7 +155,9 @@ Shape (`ExecutionLogsDetailWrapper`):
 
 - `request` and `header` are the body and headers sent (the same for every hit of the run).
   `header` as a JSON object string is shown as a key / value table, anything else as text.
-- `executionTime` is read as milliseconds.
+- `url` replaces the saved API's URL in the panel title and in Copy as cURL.
+- `status` is shown as a chip next to the total time (`IN_PROGRESS` amber, `COMPLETED` green, `FAILED` red).
+- `executionTime` and `totalExecutionTime` are read as milliseconds.
 - The UI is wired in `src/pages/RunHistory/HitsDialog.jsx` (`loadLogs`): swap the dummy call
   for the real fetch once the path is fixed.
 - Useful later: a per-hit HTTP `statusCode` and a timestamp.

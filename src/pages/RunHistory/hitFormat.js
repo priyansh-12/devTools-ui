@@ -6,6 +6,9 @@ export const normalizeLogs = (wrapper) => {
   return {
     request: wrapper?.request ?? "",
     header: wrapper?.header ?? wrapper?.headers ?? "",
+    status: wrapper?.status ?? "",
+    url: wrapper?.url ?? "",
+    totalExecutionTime: wrapper?.totalExecutionTime ?? null,
     hits: (Array.isArray(logs) ? logs : [])
       .map((log, index) => ({
         sno: log.sno ?? log.Sno ?? index + 1,
@@ -33,6 +36,17 @@ export const preview = (text) => {
 };
 
 export const formatMs = (ms) => (ms == null ? "—" : `${ms} ms`);
+
+// Longer durations for the run total: "840 ms", "12.4 s", "3 m 05 s".
+export const formatDuration = (ms) => {
+  if (ms == null || Number.isNaN(Number(ms))) return "—";
+  const value = Number(ms);
+  if (value < 1000) return `${value} ms`;
+  if (value < 60000) return `${(value / 1000).toFixed(1)} s`;
+  const minutes = Math.floor(value / 60000);
+  const seconds = Math.round((value % 60000) / 1000);
+  return `${minutes} m ${String(seconds).padStart(2, "0")} s`;
+};
 
 // Header text as key/value rows when it is a JSON object, else null.
 export const headerRows = (text) => {

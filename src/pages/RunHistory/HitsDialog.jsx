@@ -3,7 +3,8 @@ import { FiChevronLeft, FiChevronRight, FiSearch, FiX } from "react-icons/fi";
 import { useToast } from "../../components/Toast/toastContext";
 import DummyTag from "../../components/DummyTag/DummyTag";
 import { DUMMY_EXECUTION_LOGS_API, dummyExecutionLogs } from "../../dummy/executionLogsDummy";
-import { copyText, formatMs, headerRows, normalizeLogs, pretty, preview, toCurl } from "./hitFormat";
+import { copyText, formatDuration, formatMs, headerRows, normalizeLogs, pretty, preview, toCurl } from "./hitFormat";
+import { statusTone } from "./executionColumns";
 import styles from "./hitsDialog.module.css";
 
 // TODO: replace with the real call (returns ExecutionLogsDetailWrapper) once the endpoint exists.
@@ -135,7 +136,7 @@ const HitsDialog = ({ run, api, onClose }) => {
   };
 
   const curl = () =>
-    copy(toCurl({ method: api?.method, url: api?.endPoint, header: data?.header, request: data?.request }), "cURL copied");
+    copy(toCurl({ method: api?.method, url: data?.url || api?.endPoint, header: data?.header, request: data?.request }), "cURL copied");
 
   const rows = headerRows(data?.header);
 
@@ -155,9 +156,23 @@ const HitsDialog = ({ run, api, onClose }) => {
               Run #{run.id} · every hit
               <DummyTag api={DUMMY_EXECUTION_LOGS_API} />
             </h2>
-            {api && (
+            {(data?.url || api) && (
               <p className={styles.subtitle}>
-                <span className={styles.methodText}>{api.method}</span> {api.endPoint}
+                {api?.method && <span className={styles.methodText}>{api.method}</span>} {data?.url || api?.endPoint}
+              </p>
+            )}
+            {data && (data.status || data.totalExecutionTime != null) && (
+              <p className={styles.runSummary}>
+                {data.status && (
+                  <span className={`${styles.statusChip} ${styles[statusTone(data.status)]}`}>
+                    {String(data.status).replace(/_/g, " ").toLowerCase()}
+                  </span>
+                )}
+                {data.totalExecutionTime != null && (
+                  <span>
+                    Total time <strong>{formatDuration(data.totalExecutionTime)}</strong>
+                  </span>
+                )}
               </p>
             )}
           </div>
