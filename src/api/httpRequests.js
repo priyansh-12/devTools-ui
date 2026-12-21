@@ -56,3 +56,18 @@ export const fetchExecutions = async (requestId) => {
   const data = await response.json();
   return Array.isArray(data) ? data : [];
 };
+
+/**
+ * GET /rest/execution-masters/execution-logs?executionId={executionMasterId}
+ * Every hit of one run (ExecutionLogsDetailWrapper:
+ * { request, header, status, url, totalExecutionTime, logsWrapper: [{ sno, response, executionTime, status, statusCode }] }).
+ */
+export const fetchExecutionLogs = async (executionId) => {
+  const response = await fetch(apiUrl(`/rest/execution-masters/execution-logs?executionId=${executionId}`));
+  if (!response.ok) {
+    const error = new Error(await readErrorMessage(response));
+    error.fromBackend = true;
+    throw error;
+  }
+  return response.json();
+};

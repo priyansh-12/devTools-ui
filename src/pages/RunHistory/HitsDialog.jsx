@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiSearch, FiX } from "react-icons/fi";
 import { useToast } from "../../components/Toast/toastContext";
-import DummyTag from "../../components/DummyTag/DummyTag";
-import { DUMMY_EXECUTION_LOGS_API, dummyExecutionLogs } from "../../dummy/executionLogsDummy";
+import { NETWORK_ERROR_MESSAGE } from "../../api/client";
+import { fetchExecutionLogs } from "../../api/httpRequests";
 import { copyText, formatDuration, formatMs, headerRows, hitTone, normalizeLogs, pretty, preview, toCurl } from "./hitFormat";
 import { statusTone } from "./executionColumns";
 import styles from "./hitsDialog.module.css";
 
-// TODO: replace with the real call (returns ExecutionLogsDetailWrapper) once the endpoint exists.
-const loadLogs = (runId) => Promise.resolve(dummyExecutionLogs(runId));
 
 const VIEW_KEY = "devdeck.hitsView"; // remembers Popup / Side panel
 const PAGE = 50; // hits added to the list each time it is scrolled to the bottom
@@ -36,6 +34,7 @@ const HitsDialog = ({ run, api, onClose }) => {
   const [view, setView] = useState(() => localStorage.getItem(VIEW_KEY) || "popup");
   const [data, setData] = useState(null); // { request, header, hits }
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0); // bumped by "Try again"
   const [selected, setSelected] = useState(null); // sno
   const [tab, setTab] = useState("response");
   const [search, setSearch] = useState("");
@@ -46,7 +45,7 @@ const HitsDialog = ({ run, api, onClose }) => {
   // Load the hits of this run.
   useEffect(() => {
     let cancelled = false;
-    loadLogs(run.id)
+    fetchExecutionLogs(run.id)
       .then((wrapper) => {
         if (cancelled) return;
         const logs = normalizeLogs(wrapper);
@@ -57,12 +56,17 @@ const HitsDialog = ({ run, api, onClose }) => {
         if (cancelled) return;
         console.error("Unable to load the hits:", error);
         setFailed(true);
-        toast.error("Unable to load the hits", error.message);
+        toast.error("Unable to load the hits", error.fromBackend ? error.message : NETWORK_ERROR_MESSAGE);
       });
     return () => {
       cancelled = true;
     };
-  }, [run.id, toast]);
+  }, [run.id, toast, attempt]);
+
+  const retry = () => {
+    setFailed(false);
+    setAttempt((value) => value + 1);
+  };
 
   // Modal behaviour: focus inside, Esc closes, page doesn't scroll behind, focus returns on close.
   useEffect(() => {
@@ -160,7 +164,6 @@ const HitsDialog = ({ run, api, onClose }) => {
           <div className={styles.topText}>
             <h2 id="hits-title" className={styles.title}>
               Run #{run.id} · every hit
-              <DummyTag api={DUMMY_EXECUTION_LOGS_API} />
             </h2>
             {(data?.url || api) && (
               <p className={styles.subtitle}>
@@ -198,7 +201,14 @@ const HitsDialog = ({ run, api, onClose }) => {
         </header>
 
         {!data && !failed && <p className={styles.state}>Loading the hits…</p>}
-        {failed && <p className={styles.state}>The hits couldn't be loaded.</p>}
+        {failed && (
+          <div className={styles.state}>
+            <p>The hits couldn't be loaded.</p>
+            <button type="button" className={styles.smallButton} onClick={retry}>
+              Try again
+            </button>
+          </div>
+        )}
         {data && hits.length === 0 && <p className={styles.state}>This run has no hits yet.</p>}
 
         {data && hits.length > 0 && (

@@ -165,6 +165,10 @@
   text-align: center;
 }
 
+.state button {
+  margin-top: 12px;
+}
+
 /* ---------- Body: list | detail ---------- */
 
 .body {

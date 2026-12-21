@@ -135,7 +135,7 @@ fields of each run (nested objects are skipped), so new fields appear without UI
 formatted. While any run is in progress the page re-checks every 5 seconds.
 Clicking a run (or its "View hits" button) opens the run's individual results, below.
 
-### `GET /execution-logs?executionId={runId}` — Planned (path not agreed; the UI uses dummy data)
+### `GET /rest/execution-masters/execution-logs?executionId={executionMasterId}` — Live (every-hit panel)
 
 Every hit of one run, for the "every hit" popup / side panel on the Run history page.
 Shape (`ExecutionLogsDetailWrapper`):
@@ -158,8 +158,7 @@ Shape (`ExecutionLogsDetailWrapper`):
 - `url` replaces the saved API's URL in the panel title and in Copy as cURL.
 - `status` is shown as a chip next to the total time (`IN_PROGRESS` amber, `COMPLETED` green, `FAILED` red).
 - `executionTime` and `totalExecutionTime` are read as milliseconds.
-- The UI is wired in `src/pages/RunHistory/HitsDialog.jsx` (`loadLogs`): swap the dummy call
-  for the real fetch once the path is fixed.
+- Called by `fetchExecutionLogs` in `src/api/httpRequests.js` with the run's `id` from get-executions.
 - Each hit's `statusCode` is a small badge in the list and next to "Hit #N" (2xx green, 3xx grey,
   4xx/5xx red); without a code the badge falls back to the hit's `status`. The hit's `status`
   is a chip next to the code. Searching for `500` or `failed` finds those hits.
@@ -188,7 +187,6 @@ The dummy values live in `src/dummy/dashboardDummy.js`; search the code for `Dum
 | Dashboard, "Recent runs" | latest runs with passed / total and when | `GET /http-request/recent-runs?userId={id}` |
 | Dashboard, "Getting started" step 3 | whether the user has run an API | the recent runs endpoint above |
 | Dashboard, "Recent activity" | who did what, and when | `GET /activity?userId={id}` |
-| Run history, "every hit" panel | each hit's response and time, plus the run's request and headers | `GET /execution-logs?executionId={runId}` (path not agreed) |
 | API form, "Linked table" | the `orders` chip | ER tables (ER Editor not built yet) |
 
 The other dashboard numbers are real: Projects (project list), Configured APIs and Running now
