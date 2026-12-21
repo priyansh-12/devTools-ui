@@ -2,7 +2,7 @@
  * DUMMY DATA for the "every hit" view of one run, shaped like the backend's
  * ExecutionLogsDetailWrapper:
  *   { request: String, header: String, status: String, url: String, totalExecutionTime: Long,
- *     logsWrapper: [{ response: String, sno: Integer, executionTime: Long }] }
+ *     logsWrapper (each also has status: String, statusCode: Integer): [{ response: String, sno: Integer, executionTime: Long }] }
  * Replace dummyExecutionLogs() with the real call once the endpoint exists.
  */
 
@@ -12,9 +12,9 @@ const okResponse = (n) =>
   JSON.stringify({ id: `ord_${(0x1a07 + n).toString(16)}`, status: "CREATED", total: 59.98, currency: "USD" });
 
 const ERRORS = [
-  JSON.stringify({ error: "validation_failed", field: "items", message: "items must not be empty" }),
-  JSON.stringify({ error: "conflict", message: "order already exists" }),
-  "Internal Server Error",
+  [400, JSON.stringify({ error: "validation_failed", field: "items", message: "items must not be empty" })],
+  [409, JSON.stringify({ error: "conflict", message: "order already exists" })],
+  [500, "Internal Server Error"],
 ];
 
 export const dummyExecutionLogs = (runId) => {
@@ -25,7 +25,9 @@ export const dummyExecutionLogs = (runId) => {
     return {
       sno,
       executionTime: 90 + ((sno * 37) % 260) + (isError ? 0 : 20),
-      response: isError ? ERRORS[sno % ERRORS.length] : okResponse(sno),
+      response: isError ? ERRORS[sno % ERRORS.length][1] : okResponse(sno),
+      status: isError ? "FAILED" : "SUCCESS",
+      statusCode: isError ? ERRORS[sno % ERRORS.length][0] : 201,
     };
   });
   return {

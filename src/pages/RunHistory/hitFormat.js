@@ -14,6 +14,8 @@ export const normalizeLogs = (wrapper) => {
         sno: log.sno ?? log.Sno ?? index + 1,
         executionTime: log.executionTime ?? null,
         response: log.response ?? "",
+        status: log.status ?? "",
+        statusCode: log.statusCode ?? log.StatusCode ?? null,
       }))
       .sort((a, b) => a.sno - b.sno),
   };
@@ -36,6 +38,17 @@ export const preview = (text) => {
 };
 
 export const formatMs = (ms) => (ms == null ? "—" : `${ms} ms`);
+
+// Colour of one hit: by HTTP code when there is one (2xx good, 3xx neutral, 4xx/5xx bad), else by status text.
+export const hitTone = (hit, statusTone) => {
+  const code = Number(hit?.statusCode);
+  if (hit?.statusCode != null && !Number.isNaN(code)) {
+    if (code >= 200 && code < 300) return "good";
+    if (code >= 400) return "bad";
+    return "neutral";
+  }
+  return hit?.status ? statusTone(hit.status) : "neutral";
+};
 
 // Longer durations for the run total: "840 ms", "12.4 s", "3 m 05 s".
 export const formatDuration = (ms) => {

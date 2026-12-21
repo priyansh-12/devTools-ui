@@ -3,7 +3,7 @@ import { FiChevronLeft, FiChevronRight, FiSearch, FiX } from "react-icons/fi";
 import { useToast } from "../../components/Toast/toastContext";
 import DummyTag from "../../components/DummyTag/DummyTag";
 import { DUMMY_EXECUTION_LOGS_API, dummyExecutionLogs } from "../../dummy/executionLogsDummy";
-import { copyText, formatDuration, formatMs, headerRows, normalizeLogs, pretty, preview, toCurl } from "./hitFormat";
+import { copyText, formatDuration, formatMs, headerRows, hitTone, normalizeLogs, pretty, preview, toCurl } from "./hitFormat";
 import { statusTone } from "./executionColumns";
 import styles from "./hitsDialog.module.css";
 
@@ -87,7 +87,13 @@ const HitsDialog = ({ run, api, onClose }) => {
     if (!query) return hits;
     // "#77" means hit number 77 only; anything else also searches the response text.
     if (query.startsWith("#")) return hits.filter((hit) => String(hit.sno) === query.slice(1));
-    return hits.filter((hit) => String(hit.sno) === query || hit.response.toLowerCase().includes(query));
+    return hits.filter(
+      (hit) =>
+        String(hit.sno) === query ||
+        String(hit.statusCode ?? "") === query ||
+        hit.status.toLowerCase() === query ||
+        hit.response.toLowerCase().includes(query),
+    );
   }, [hits, search]);
   const shown = filtered.slice(0, limit);
 
@@ -204,7 +210,7 @@ const HitsDialog = ({ run, api, onClose }) => {
                 <input
                   type="search"
                   className="input"
-                  placeholder="Find by hit # or response text"
+                  placeholder="Hit #, status code or text"
                   aria-label="Find a hit by number or response text"
                   value={search}
                   onChange={(event) => {
@@ -231,6 +237,9 @@ const HitsDialog = ({ run, api, onClose }) => {
                       onClick={() => select(item.sno)}
                     >
                       <span className={styles.sno}>#{item.sno}</span>
+                      <span className={`${styles.codeBadge} ${styles[hitTone(item, statusTone)]}`}>
+                        {item.statusCode ?? (item.status ? item.status.slice(0, 4) : "—")}
+                      </span>
                       <span className={styles.preview}>{preview(item.response)}</span>
                       <span className={styles.time}>{formatMs(item.executionTime)}</span>
                     </button>
@@ -251,6 +260,14 @@ const HitsDialog = ({ run, api, onClose }) => {
                 <div className={styles.detailTop}>
                   <div className={styles.detailTitle}>
                     <h3>Hit #{hit.sno}</h3>
+                    {hit.statusCode != null && (
+                      <span className={`${styles.codeBadge} ${styles[hitTone(hit, statusTone)]}`}>{hit.statusCode}</span>
+                    )}
+                    {hit.status && (
+                      <span className={`${styles.statusChip} ${styles[statusTone(hit.status)]}`}>
+                        {String(hit.status).replace(/_/g, " ").toLowerCase()}
+                      </span>
+                    )}
                     <span className={styles.meta}>{formatMs(hit.executionTime)}</span>
                   </div>
                   <div className={styles.navButtons}>

@@ -148,7 +148,7 @@ Shape (`ExecutionLogsDetailWrapper`):
   "url": "https://api.shop.dev/orders",
   "totalExecutionTime": 25840,
   "logsWrapper": [
-    { "sno": 1, "executionTime": 147, "response": "{\"id\":\"ord_1a08\"}" }
+    { "sno": 1, "executionTime": 147, "status": "SUCCESS", "statusCode": 201, "response": "{\"id\":\"ord_1a08\"}" }
   ]
 }
 ```
@@ -160,7 +160,10 @@ Shape (`ExecutionLogsDetailWrapper`):
 - `executionTime` and `totalExecutionTime` are read as milliseconds.
 - The UI is wired in `src/pages/RunHistory/HitsDialog.jsx` (`loadLogs`): swap the dummy call
   for the real fetch once the path is fixed.
-- Useful later: a per-hit HTTP `statusCode` and a timestamp.
+- Each hit's `statusCode` is a small badge in the list and next to "Hit #N" (2xx green, 3xx grey,
+  4xx/5xx red); without a code the badge falls back to the hit's `status`. The hit's `status`
+  is a chip next to the code. Searching for `500` or `failed` finds those hits.
+- Useful later: a timestamp per hit.
 
 ## API Runner — Planned
 
