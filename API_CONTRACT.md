@@ -135,7 +135,7 @@ fields of each run (nested objects are skipped), so new fields appear without UI
 formatted. While any run is in progress the page re-checks every 5 seconds.
 Clicking a run (or its "View hits" button) opens the run's individual results, below.
 
-### `GET /rest/execution-masters/execution-logs?executionId={executionMasterId}` — Live (every-hit panel)
+### `GET /execution-masters/execution-logs?executionId={executionMasterId}` — Live (every-hit panel)
 
 Every hit of one run, for the "every hit" popup / side panel on the Run history page.
 Shape (`ExecutionLogsDetailWrapper`):
