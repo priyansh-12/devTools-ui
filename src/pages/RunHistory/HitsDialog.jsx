@@ -163,7 +163,7 @@ const HitsDialog = ({ run, api, onClose }) => {
         <header className={styles.top}>
           <div className={styles.topText}>
             <h2 id="hits-title" className={styles.title}>
-              Run #{run.id} · every hit
+              Run #{run.serial ?? run.id} · every hit
             </h2>
             {(data?.url || api) && (
               <p className={styles.subtitle}>

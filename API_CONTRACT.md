@@ -130,7 +130,7 @@ errors are read like everywhere else. On the create/edit form, Run saves the for
 Returns an array of runs (execution masters) of one saved API. The Run history page
 (`/apirunner/{id}/history`) shows them newest first (by `id`). Its columns come from the plain
 fields of each run (nested objects are skipped), so new fields appear without UI changes:
-`id` is shown as "Run #12", any field with "status" in its name becomes a coloured chip
+the "Run" column shows the run's `sno` when the backend sends one, otherwise a number counted in the UI (oldest run = #1); the database `id` is only used for API calls, any field with "status" in its name becomes a coloured chip
 (`IN_PROGRESS` amber, `COMPLETED`/`SUCCESS` green, `FAILED`/`ERROR` red), and ISO dates are
 formatted. While any run is in progress the page re-checks every 5 seconds.
 Clicking a run (or its "View hits" button) opens the run's individual results, below.

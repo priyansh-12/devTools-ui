@@ -9,16 +9,22 @@ const isDateKey = (key) => /(time|date|At|On)$/.test(key) || /^(created|updated|
 
 export const isStatusKey = (key) => /status/i.test(key);
 
-// Fields every run has, in a sensible order: id, status, dates, then the rest as sent.
+// Serial number shown to the user: the backend's sno when it sends one, otherwise counted
+// in the UI (oldest run = 1; runs are newest first). The database id stays for API calls only.
+export const serialFor = (run, index, total) => run.sno ?? run.Sno ?? run.SNo ?? total - index;
+
+const isIdOrSno = (key) => /^(id|sno)$/i.test(key);
+
+// Columns: the run's serial first, then status, dates and the rest as sent (id / sno not repeated).
 export const columnsFor = (runs) => {
-  const keys = [];
+  const keys = ["#"];
   runs.slice(0, 25).forEach((run) => {
     Object.entries(run).forEach(([key, value]) => {
-      if (isPlain(value) && !keys.includes(key) && !/^is_?deleted$/i.test(key)) keys.push(key);
+      if (isPlain(value) && !keys.includes(key) && !isIdOrSno(key) && !/^is_?deleted$/i.test(key)) keys.push(key);
     });
   });
   const rank = (key) => {
-    if (/^id$/i.test(key)) return 0;
+    if (key === "#") return 0;
     if (isStatusKey(key)) return 1;
     if (isDateKey(key)) return 2;
     return 3;
@@ -31,7 +37,7 @@ export const columnsFor = (runs) => {
 
 // "totalRequest" -> "Total request", "requestId" -> "Request ID", "id" -> "Run"
 export const labelFor = (key) => {
-  if (/^id$/i.test(key)) return "Run";
+  if (key === "#") return "Run";
   const words = key
     .replace(/_/g, " ")
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
@@ -44,7 +50,7 @@ export const labelFor = (key) => {
 export const formatValue = (key, value) => {
   if (value === null || value === undefined || value === "") return "—";
   if (typeof value === "boolean") return value ? "Yes" : "No";
-  if (/^id$/i.test(key)) return `#${value}`;
+  if (key === "#") return `#${value}`;
   const looksLikeDate =
     (typeof value === "string" && ISO_DATE.test(value)) ||
     (typeof value === "number" && isDateKey(key) && value > 1e11);

@@ -6,7 +6,7 @@ import { AuthContext } from "../../store/AuthContext";
 import { useToast } from "../../components/Toast/toastContext";
 import { NETWORK_ERROR_MESSAGE } from "../../api/client";
 import { fetchConfiguredApis, fetchExecutions } from "../../api/httpRequests";
-import { columnsFor, formatValue, isStatusKey, labelFor, newestFirst, statusTone } from "./executionColumns";
+import { columnsFor, formatValue, isStatusKey, labelFor, newestFirst, serialFor, statusTone } from "./executionColumns";
 import HitsDialog from "./HitsDialog";
 import styles from "./runHistory.module.css";
 
@@ -118,9 +118,7 @@ const RunHistory = () => {
             <div className={styles.apiMeta}>
               <span className={styles.apiName}>{api.name}</span>
               <span className={styles.request} title={api.endPoint}>
-                <span className={`${styles.method} ${styles[api.method.toLowerCase()] ?? ""}`}>
-                  {api.method}
-                </span>
+                <span className={`${styles.method} ${styles[api.method.toLowerCase()] ?? ""}`}>{api.method}</span>
                 <span className={styles.endpoint}>{api.endPoint}</span>
               </span>
             </div>
@@ -128,12 +126,7 @@ const RunHistory = () => {
             <p className={styles.subtitle}>Every run of this API, newest first.</p>
           )}
         </div>
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={retry}
-          disabled={status === "loading"}
-        >
+        <button type="button" className="btn btn-primary" onClick={retry} disabled={status === "loading"}>
           <FiRefreshCw className={status === "loading" ? styles.spinning : undefined} />
           {status === "loading" ? "Refreshing…" : "Refresh"}
         </button>
@@ -182,40 +175,40 @@ const RunHistory = () => {
                 </tr>
               </thead>
               <tbody>
-                {runs.map((run, index) => (
-                  <tr
-                    key={run.id ?? run.Id ?? index}
-                    className={styles.clickableRow}
-                    onClick={() => setOpenRun({ id: run.id ?? run.Id })}
-                  >
-                    {columns.map((key) => (
-                      <td key={key} className={/^id$/i.test(key) ? styles.idCell : undefined}>
-                        {isStatusKey(key) && run[key] != null ? (
-                          <span className={`${styles.status} ${styles[statusTone(run[key])]}`}>
-                            {statusTone(run[key]) === "running" && (
-                              <span className={styles.pulse} aria-hidden="true" />
-                            )}
-                            {String(run[key]).replace(/_/g, " ").toLowerCase()}
-                          </span>
-                        ) : (
-                          formatValue(key, run[key])
-                        )}
+                {runs.map((run, index) => {
+                  const serial = serialFor(run, index, runs.length);
+                  const open = () => setOpenRun({ id: run.id ?? run.Id, serial });
+                  return (
+                    <tr key={run.id ?? run.Id ?? index} className={styles.clickableRow} onClick={open}>
+                      {columns.map((key) => (
+                        <td key={key} className={key === "#" ? styles.idCell : undefined}>
+                          {isStatusKey(key) && run[key] != null ? (
+                            <span className={`${styles.status} ${styles[statusTone(run[key])]}`}>
+                              {statusTone(run[key]) === "running" && (
+                                <span className={styles.pulse} aria-hidden="true" />
+                              )}
+                              {String(run[key]).replace(/_/g, " ").toLowerCase()}
+                            </span>
+                          ) : (
+                            formatValue(key, key === "#" ? serial : run[key])
+                          )}
+                        </td>
+                      ))}
+                      <td className={styles.alignRight}>
+                        <button
+                          type="button"
+                          className={styles.viewButton}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            open();
+                          }}
+                        >
+                          View hits
+                        </button>
                       </td>
-                    ))}
-                    <td className={styles.alignRight}>
-                      <button
-                        type="button"
-                        className={styles.viewButton}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setOpenRun({ id: run.id ?? run.Id });
-                        }}
-                      >
-                        View hits
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
