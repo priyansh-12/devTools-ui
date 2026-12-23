@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FiDatabase, FiFolderPlus, FiZap } from "react-icons/fi";
+import { FiFolderPlus, FiZap } from "react-icons/fi";
 import styles from "./dashboard.module.css";
 
 const QuickActions = ({ onCreateProject }) => (
@@ -11,9 +11,6 @@ const QuickActions = ({ onCreateProject }) => (
       </button>
       <Link to="/apirunner/new" className={styles.quickItem}>
         <FiZap aria-hidden="true" /> New API
-      </Link>
-      <Link to="/erdiagram" className={styles.quickItem}>
-        <FiDatabase aria-hidden="true" /> Open ER Editor
       </Link>
     </div>
   </section>

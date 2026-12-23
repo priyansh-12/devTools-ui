@@ -6,7 +6,6 @@ import useConfiguredApis from "../ApiList/useConfiguredApis";
 import CreateProjectForm from "./CreateProjectForm";
 import StatTiles from "./StatTiles";
 import ProjectsTable from "./ProjectsTable";
-import RecentRuns from "./RecentRuns";
 import QuickActions from "./QuickActions";
 import styles from "./dashboard.module.css";
 
@@ -46,7 +45,6 @@ const DashBoard = () => {
             loading={projectsLoading}
             onCreateProject={openCreateProject}
           />
-          <RecentRuns />
         </div>
 
         <aside className={styles.side} aria-label="Shortcuts">

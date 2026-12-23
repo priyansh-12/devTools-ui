@@ -183,7 +183,6 @@ The dummy values live in `src/dummy/dashboardDummy.js`; search the code for `Dum
 
 | Where | What | Needs |
 | --- | --- | --- |
-| Dashboard, "Recent runs" | latest runs with passed / total and when | `GET /http-request/recent-runs?userId={id}` |
 | API form, "Linked table" | the `orders` chip | ER tables (ER Editor not built yet) |
 
 The other dashboard numbers are real: Projects (project list), Configured APIs and Running now
