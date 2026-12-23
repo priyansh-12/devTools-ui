@@ -13,3 +13,75 @@
   font-size: 13px;
   font-weight: 600;
 }
+
+/* ---------- Sign in fields ---------- */
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.forgot {
+  margin-bottom: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+.bigInput {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 15px;
+}
+
+.passwordWrap {
+  position: relative;
+}
+
+.passwordInput {
+  padding-right: 76px;
+}
+
+.showButton {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--track);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.showButton:hover {
+  background: var(--line);
+}
+
+.submit {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  font-size: 15px;
+}
