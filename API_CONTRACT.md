@@ -44,7 +44,12 @@ Error: any non-2xx status. The UI shows "Invalid Email or Password".
 
 > The UI never needs `password` in this response. Please don't return it.
 
-### `POST /users/create-user` — Planned (Sign Up page)
+### `POST /users/create-user` — Used by the Sign Up page (`/signup`)
+After it succeeds the UI calls `authenticate-user` with the same email and password and opens the dashboard.
+`userName` isn't asked on the form: the UI sends the part of the email before `@`.
+The password must have 8+ characters, a number, an uppercase letter and a symbol (checked in the UI only).
+On failure, send `{"exceptionMessage": "..."}` (e.g. "Email already registered"); the form shows it.
+
 Request:
 ```json
 { "userName": "dev", "email": "dev@example.com", "password": "secret", "fullName": "Dev User" }

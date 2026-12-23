@@ -5,6 +5,7 @@ import MainLayout from '../layout/MainLayout'
 import ApiRunner from '../pages/ApiRunner/ApiRunner'
 import ApiList from '../pages/ApiList/ApiList'
 import RunHistory from '../pages/RunHistory/RunHistory'
+import SignUpPage from '../pages/signup/SignUpPage'
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
     <Routes>
         {/* Login page */}
         <Route path="/login" element={<LoginDiv />} />
+        <Route path="/signup" element={<SignUpPage />} />
 
         {/* Dashboard and other pages with sidebar */}
         <Route element={<MainLayout />}>
