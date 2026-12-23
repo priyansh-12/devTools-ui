@@ -1,10 +1,10 @@
 .viewport {
   position: fixed;
+  top: 24px;
   right: 24px;
-  bottom: 24px;
   z-index: 2000; /* above the Create Project popup */
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse; /* newest on top */
   gap: 10px;
   width: min(380px, calc(100vw - 48px));
   pointer-events: none;
@@ -94,7 +94,7 @@
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
