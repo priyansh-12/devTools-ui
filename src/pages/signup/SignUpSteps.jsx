@@ -1,15 +1,15 @@
 import DevDeck from "../login/DevDeck";
 import styles from "./signup.module.css";
 
-// What happens after signing up, in the order the app actually works.
-const STEPS = ["Create your account", "Create your first project", "Configure and run an API"];
+// Sign-up steps. Only step 1 exists today; verify and workspace come later.
+const STEPS = ["Create your account", "Verify account", "Create workspace"];
 
 const SignUpSteps = () => (
   <div className={styles.steps}>
     <DevDeck />
     <div className={styles.stepsIntro}>
       <h1 className={styles.stepsTitle}>Three quick steps</h1>
-      <p className={styles.stepsSubtitle}>Then you're testing your APIs.</p>
+      <p className={styles.stepsSubtitle}>Then you're in your workspace.</p>
     </div>
     <ol className={styles.stepList}>
       {STEPS.map((step, index) => (
