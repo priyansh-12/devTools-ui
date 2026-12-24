@@ -1,0 +1,206 @@
+/* Sign-up page: wider form side than the sign-in page. */
+.shell {
+  grid-template-columns: 5fr 7fr;
+  max-width: 1040px;
+}
+
+/* ---------- Left: steps ---------- */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 44px;
+  background: var(--carbon);
+  color: var(--carbon-ink);
+}
+
+.stepsIntro {
+  margin-top: auto;
+}
+
+.stepsTitle {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.stepsSubtitle {
+  margin-top: 8px;
+  color: var(--carbon-muted);
+  font-size: 15px;
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--carbon-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stepNo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--carbon-line);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stepList .stepOn {
+  background: var(--carbon-2);
+  color: var(--carbon-ink);
+}
+
+.stepOn .stepNo {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.stepsFooter {
+  margin-top: auto;
+  color: var(--carbon-muted);
+  font-size: 13px;
+}
+
+/* ---------- Right: form ---------- */
+
+.formSide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 44px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.invalid,
+.invalid:focus {
+  border-color: var(--red);
+}
+
+.fieldError {
+  margin-top: 6px;
+  color: var(--rt);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Password strength */
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.bars {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.bars span {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+  transition: background 0.2s;
+}
+
+.meter[data-score="1"] .barOn { background: var(--red); }
+.meter[data-score="2"] .barOn { background: var(--amber); }
+.meter[data-score="3"] .barOn { background: var(--accent-hover); }
+.meter[data-score="4"] .barOn { background: var(--mint); }
+
+.meterLabel {
+  min-width: 96px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rules svg {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.rules .ruleMet {
+  color: var(--mt);
+}
+
+.rules .ruleMissing {
+  color: var(--rt);
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    gap: 18px;
+    padding: 32px;
+  }
+
+  .stepsIntro {
+    margin-top: 8px;
+  }
+
+  .formSide {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .twoCols,
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

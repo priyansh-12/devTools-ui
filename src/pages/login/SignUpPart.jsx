@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./login.module.css";
 import SignInForm from "./SignInForm";
 
@@ -10,7 +11,7 @@ const SignUpPart = () => {
       </div>
       <SignInForm />
       <p className={styles.switchText}>
-        New to DevDeck? <a href="/login">Create an account</a>
+        New to DevDeck? <Link to="/signup">Create an account</Link>
       </p>
     </div>
   );

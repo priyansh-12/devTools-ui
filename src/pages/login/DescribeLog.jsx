@@ -5,9 +5,13 @@ const DescribeLog = () => {
   return (
     <div className={styles.describeDiv}>
       <DevDeck />
-      <h1 className={styles.describeTitle}>Design your database. Test your APIs.</h1>
+      <h1 className={styles.describeTitle}>
+        Design your database.
+        <br />
+        Test your APIs.
+      </h1>
       <p className={styles.describeSubtitle}>
-        ER diagrams, bulk API runs, and notes in one canvas.
+        ER diagrams and bulk API runs in one place, wired to the same tables.
       </p>
       <span className={styles.describeFooter}>Free for solo developers</span>
     </div>

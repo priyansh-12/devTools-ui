@@ -44,7 +44,12 @@ Error: any non-2xx status. The UI shows "Invalid Email or Password".
 
 > The UI never needs `password` in this response. Please don't return it.
 
-### `POST /users/create-user` — Planned (Sign Up page)
+### `POST /users/create-user` — Used by the Sign Up page (`/signup`)
+After it succeeds the UI calls `authenticate-user` with the same email and password and opens the dashboard.
+`userName` isn't asked on the form: the UI sends the part of the email before `@`.
+The password must have 8+ characters, a number, an uppercase letter and a symbol (checked in the UI only).
+On failure, send `{"exceptionMessage": "..."}` (e.g. "Email already registered"); the form shows it.
+
 Request:
 ```json
 { "userName": "dev", "email": "dev@example.com", "password": "secret", "fullName": "Dev User" }
@@ -130,7 +135,7 @@ errors are read like everywhere else. On the create/edit form, Run saves the for
 Returns an array of runs (execution masters) of one saved API. The Run history page
 (`/apirunner/{id}/history`) shows them newest first (by `id`). Its columns come from the plain
 fields of each run (nested objects are skipped), so new fields appear without UI changes:
-`id` is shown as "Run #12", any field with "status" in its name becomes a coloured chip
+the "Run" column shows the run's `sno` when the backend sends one, otherwise a number counted in the UI (oldest run = #1); the database `id` is only used for API calls, any field with "status" in its name becomes a coloured chip
 (`IN_PROGRESS` amber, `COMPLETED`/`SUCCESS` green, `FAILED`/`ERROR` red), and ISO dates are
 formatted. While any run is in progress the page re-checks every 5 seconds.
 Clicking a run (or its "View hits" button) opens the run's individual results, below.
@@ -183,10 +188,6 @@ The dummy values live in `src/dummy/dashboardDummy.js`; search the code for `Dum
 
 | Where | What | Needs |
 | --- | --- | --- |
-| Dashboard, "Runs this week" tile | count, change vs last week, 14-day trend | `GET /stats/runs?userId={id}&days=14` |
-| Dashboard, "Recent runs" | latest runs with passed / total and when | `GET /http-request/recent-runs?userId={id}` |
-| Dashboard, "Getting started" step 3 | whether the user has run an API | the recent runs endpoint above |
-| Dashboard, "Recent activity" | who did what, and when | `GET /activity?userId={id}` |
 | API form, "Linked table" | the `orders` chip | ER tables (ER Editor not built yet) |
 
 The other dashboard numbers are real: Projects (project list), Configured APIs and Running now

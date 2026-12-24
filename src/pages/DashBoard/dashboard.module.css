@@ -48,13 +48,13 @@
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
-@media (max-width: 1300px) and (min-width: 1151px), (max-width: 760px) {
+@media (max-width: 760px) {
   .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -88,37 +88,12 @@
   font-size: 12px;
 }
 
-.tileTrend {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-}
-
-.trendUp {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: var(--mt);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.spark {
-  color: var(--mint);
-  flex-shrink: 0;
-}
-
 .tileLime { background: var(--accent-soft); }
 .tileLime .tileLabel, .tileLime .tileValue { color: var(--accent-text); }
 .tileBlue { background: var(--bs); }
 .tileBlue .tileLabel, .tileBlue .tileValue { color: var(--bt); }
 .tileAmber { background: var(--as); }
 .tileAmber .tileLabel, .tileAmber .tileValue { color: var(--at); }
-.tileMint { background: var(--ms); }
-.tileMint .tileLabel, .tileMint .tileValue { color: var(--mt); }
 
 .liveDot {
   width: 8px;
@@ -157,12 +132,6 @@
 .sectionTitle {
   font-size: 16px;
   font-weight: 800;
-}
-
-.headerLink {
-  color: var(--accent-text);
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .sectionEmpty {
@@ -270,12 +239,6 @@
   font-size: 13px;
 }
 
-.muted {
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
-}
-
 .chipRunning,
 .chipIdle {
   display: inline-flex;
@@ -320,36 +283,6 @@
   background: var(--track);
   text-decoration: none;
 }
-
-.passRow {
-  width: 180px;
-}
-
-.passText {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.track {
-  height: 5px;
-  border-radius: 999px;
-  background: var(--track);
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  border-radius: inherit;
-}
-
-.passText.good { color: var(--mt); }
-.passText.warn { color: var(--at); }
-.passText.bad { color: var(--rt); }
-.fill.good { background: var(--mint); }
-.fill.warn { background: var(--amber); }
-.fill.bad { background: var(--red); }
 
 /* ---------- Empty state ---------- */
 
@@ -430,113 +363,6 @@
   border-color: var(--accent);
   color: var(--carbon-ink);
   text-decoration: none;
-}
-
-.sideCard {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px;
-}
-
-.sideHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.steps li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.stepMark {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  border: 2px solid var(--line-strong);
-  border-radius: 50%;
-  font-size: 12px;
-}
-
-.stepDone .stepMark {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.stepLabel {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  flex: 1;
-  font-weight: 600;
-}
-
-.stepDone .stepLabel {
-  color: var(--muted);
-}
-
-.stepAction {
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--accent-text);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.activity {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.activity li {
-  display: flex;
-  gap: 10px;
-}
-
-.avatar {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--carbon);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.activityText {
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.activityWhen {
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {
