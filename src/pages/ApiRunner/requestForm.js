@@ -15,8 +15,6 @@ export const EMPTY_FORM = {
   token: "",
   totalRequest: "100",
   concurrencyNumber: "10",
-  expectedStatus: "201",
-  timeoutMs: "5000",
 };
 
 // ---------- Saved HttpRequest -> form (for editing) ----------

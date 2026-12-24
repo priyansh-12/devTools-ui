@@ -5,16 +5,31 @@ import { NETWORK_ERROR_MESSAGE } from "../../api/client";
 import { fetchExecutionLogs } from "../../api/httpRequests";
 import { copyText, formatDuration, formatMs, headerRows, hitTone, normalizeLogs, pretty, preview, toCurl } from "./hitFormat";
 import { statusTone } from "./executionColumns";
+import ResizeHandle from "./ResizeHandle";
 import styles from "./hitsDialog.module.css";
 
 
 const VIEW_KEY = "devdeck.hitsView"; // remembers Popup / Side panel
+// Widths the user can change by dragging. The minimums match hitsDialog.module.css.
+const LIST_WIDTH = { key: "devdeck.hitsListWidth", initial: 320, min: 220 };
+const SIDE_WIDTH = { key: "devdeck.hitsSideWidth", initial: 880, min: 600 };
+const DETAIL_MIN = 340; // the selected hit never gets narrower than this
 const PAGE = 50; // hits added to the list each time it is scrolled to the bottom
 const TABS = [
   { id: "response", label: "Response" },
   { id: "request", label: "Request" },
   { id: "headers", label: "Headers" },
 ];
+
+// A width in px that is remembered between visits.
+const useSavedWidth = ({ key, initial }) => {
+  const [width, setWidth] = useState(() => Number(localStorage.getItem(key)) || initial);
+  const change = (next) => {
+    setWidth(next);
+    localStorage.setItem(key, next);
+  };
+  return [width, change];
+};
 
 const CodeBlock = ({ label, text, onCopy }) => (
   <div className={styles.block}>
@@ -41,6 +56,9 @@ const HitsDialog = ({ run, api, onClose }) => {
   const [limit, setLimit] = useState(PAGE);
   const dialogRef = useRef(null);
   const listRef = useRef(null);
+  const listPaneRef = useRef(null);
+  const [listWidth, setListWidth] = useSavedWidth(LIST_WIDTH);
+  const [sideWidth, setSideWidth] = useSavedWidth(SIDE_WIDTH);
 
   // Load the hits of this run.
   useEffect(() => {
@@ -159,7 +177,20 @@ const HitsDialog = ({ run, api, onClose }) => {
         aria-modal="true"
         aria-labelledby="hits-title"
         tabIndex={-1}
+        style={{ "--list-width": `${listWidth}px`, "--side-width": `${sideWidth}px` }}
       >
+        {view === "side" && (
+          <ResizeHandle
+            targetRef={dialogRef}
+            edge="left"
+            label="Resize the side panel"
+            width={sideWidth}
+            min={SIDE_WIDTH.min}
+            getMax={() => window.innerWidth}
+            onChange={setSideWidth}
+            onReset={() => setSideWidth(SIDE_WIDTH.initial)}
+          />
+        )}
         <header className={styles.top}>
           <div className={styles.topText}>
             <h2 id="hits-title" className={styles.title}>
@@ -214,7 +245,17 @@ const HitsDialog = ({ run, api, onClose }) => {
         {data && hits.length > 0 && (
           <div className={styles.body}>
             {/* ---------- Left: every hit ---------- */}
-            <div className={styles.listPane}>
+            <div ref={listPaneRef} className={styles.listPane}>
+              <ResizeHandle
+                targetRef={listPaneRef}
+                edge="right"
+                label="Resize the hits list"
+                width={listWidth}
+                min={LIST_WIDTH.min}
+                getMax={() => dialogRef.current.clientWidth - DETAIL_MIN}
+                onChange={setListWidth}
+                onReset={() => setListWidth(LIST_WIDTH.initial)}
+              />
               <label className={styles.search}>
                 <FiSearch className={styles.searchIcon} aria-hidden="true" />
                 <input

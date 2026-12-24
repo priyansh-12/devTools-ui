@@ -31,10 +31,10 @@ export const pretty = (text) => {
   }
 };
 
-// One-line preview of a response for the hit list.
+// One-line preview of a response for the hit list (CSS cuts it to the width of the list).
 export const preview = (text) => {
   const value = String(text ?? "").replace(/\s+/g, " ").trim();
-  return value.length > 60 ? `${value.slice(0, 60)}…` : value || "(empty)";
+  return value.length > 300 ? `${value.slice(0, 300)}…` : value || "(empty)";
 };
 
 export const formatMs = (ms) => (ms == null ? "—" : `${ms} ms`);

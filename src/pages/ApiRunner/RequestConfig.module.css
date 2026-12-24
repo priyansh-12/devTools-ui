@@ -13,7 +13,7 @@
 }
 
 /* Content under Body / Headers / Auth. A fixed minimum height keeps the panel
-   the same size whichever tab is open, and lines it up with the Checks panel. */
+   the same size whichever tab is open, and lines it up with the Load panel. */
 .tabBody {
   display: flex;
   flex-direction: column;
@@ -83,19 +83,6 @@
   margin-bottom: 8px;
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-}
-
 .two {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -110,7 +97,7 @@
   padding: 16px 20px;
 }
 
-/* Two fields side by side in the Load & checks panel */
+/* Two fields side by side in the Load panel */
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
