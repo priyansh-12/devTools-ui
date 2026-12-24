@@ -46,7 +46,7 @@ Error: any non-2xx status. The UI shows "Invalid Email or Password".
 
 ### `POST /users/create-user` — Used by the Sign Up page (`/signup`)
 After it succeeds the UI calls `authenticate-user` with the same email and password and opens the dashboard.
-`userName` isn't asked on the form: the UI sends the part of the email before `@`.
+`userName` comes from the Username field (3–30 letters, numbers, `.`, `-` or `_`). If it's taken, send an `exceptionMessage` like "Username already taken".
 The password must have 8+ characters, a number, an uppercase letter and a symbol (checked in the UI only).
 On failure, send `{"exceptionMessage": "..."}` (e.g. "Email already registered"); the form shows it.
 

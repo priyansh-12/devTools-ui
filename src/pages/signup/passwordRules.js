@@ -20,5 +20,5 @@ export const checkPassword = (value) => {
 
 export const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
-// The backend needs a userName; the form doesn't ask for one, so it comes from the email.
-export const userNameFrom = (email) => email.trim().split("@")[0];
+// Username: 3-30 letters, numbers, dot, dash or underscore.
+export const isUserName = (value) => /^[A-Za-z0-9._-]{3,30}$/.test(value.trim());
