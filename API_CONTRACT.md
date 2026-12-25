@@ -85,6 +85,16 @@ Without it the Save API button stops with "This project has no id".
 
 ---
 
+## Dashboard
+
+### `GET /dash-boards/get-dashboard-data?userId={id}` — Live (dashboard tiles)
+
+`userId` is the signed-in user's `id`. The response's numeric fields fill the tiles, matched by name:
+a field with "running" / "progress" in it → Running now, with "project" → Projects, with "api" / "request" →
+Configured APIs (e.g. `{ "projectCount": 3, "apiCount": 12, "runningCount": 1 }`).
+A count that's missing, or a failed call, falls back to counting the project and API lists.
+It's asked again whenever the number of running APIs changes.
+
 ## API Runner
 
 ### `POST /http-request` — Used by the Save API button

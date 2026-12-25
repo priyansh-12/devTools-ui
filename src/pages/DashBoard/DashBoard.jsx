@@ -3,6 +3,7 @@ import { AuthContext } from "../../store/AuthContext";
 import { ProjectList } from "../../store/ProjectContext";
 import { displayName } from "../../store/displayName";
 import useConfiguredApis from "../ApiList/useConfiguredApis";
+import { fetchDashboardData, toDashboardCounts } from "../../api/dashboard";
 import CreateProjectForm from "./CreateProjectForm";
 import StatTiles from "./StatTiles";
 import ProjectsTable from "./ProjectsTable";
@@ -22,7 +23,31 @@ const DashBoard = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Counts from GET /dash-boards/get-dashboard-data for the signed-in user.
+  // Re-asked whenever the number of running APIs changes, so "Running now" stays current.
+  const [counts, setCounts] = useState(null);
+  const userId = user?.id;
+  const listRunning = apis.filter((api) => api.running).length;
+  useEffect(() => {
+    if (userId == null) return;
+    let cancelled = false;
+    fetchDashboardData(userId)
+      .then((data) => {
+        if (!cancelled) setCounts(toDashboardCounts(data));
+      })
+      .catch((error) => console.error("Unable to load the dashboard data:", error));
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, listRunning]);
+
   const projects = projectLists ?? [];
+  // Prefer the dashboard API's numbers; fall back to counting the lists.
+  const fromLists = {
+    projects: projectsLoading ? null : projects.length,
+    apis: apisStatus === "ready" ? apis.length : null,
+    running: apisStatus === "ready" ? listRunning : null,
+  };
   const openCreateProject = () => setShowForm(true);
 
   return (
@@ -35,9 +60,9 @@ const DashBoard = () => {
       <div className={styles.layout}>
         <div className={styles.main}>
           <StatTiles
-            projectCount={projectsLoading ? null : projects.length}
-            apiCount={apisStatus === "ready" ? apis.length : null}
-            runningCount={apisStatus === "ready" ? apis.filter((api) => api.running).length : null}
+            projectCount={counts?.projects ?? fromLists.projects}
+            apiCount={counts?.apis ?? fromLists.apis}
+            runningCount={counts?.running ?? fromLists.running}
           />
           <ProjectsTable
             projects={projects}
