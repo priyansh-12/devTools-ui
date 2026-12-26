@@ -1,7 +1,4 @@
-import { FaDatabase } from "react-icons/fa6";
-import { FaUserAlt } from "react-icons/fa";
-import { MdOutlineDirectionsRun } from "react-icons/md";
-import { LuLayoutDashboard } from "react-icons/lu";
+import { LuCodeXml, LuLayoutGrid, LuUser, LuWorkflow } from "react-icons/lu";
 import { NavLink } from "react-router-dom";
 import Styles from "./mainLayout.module.css";
 
@@ -14,25 +11,25 @@ const SideBar = () => {
       <ul className={Styles.nav}>
         <li>
           <NavLink to="/dashboard" className={linkClass}>
-            <LuLayoutDashboard />
+            <LuLayoutGrid aria-hidden="true" />
             <span>Dashboard</span>
           </NavLink>
         </li>
         <li>
           <NavLink to="/erdiagram" className={linkClass}>
-            <FaDatabase />
+            <LuWorkflow aria-hidden="true" />
             <span>ER Editor</span>
           </NavLink>
         </li>
         <li>
           <NavLink to="/apirunner" className={linkClass}>
-            <MdOutlineDirectionsRun />
+            <LuCodeXml aria-hidden="true" />
             <span>API Runner</span>
           </NavLink>
         </li>
         <li>
           <a href="#" className={Styles.navLink}>
-            <FaUserAlt />
+            <LuUser aria-hidden="true" />
             <span>Profile</span>
           </a>
         </li>

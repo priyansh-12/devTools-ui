@@ -51,13 +51,13 @@
 
 .navLink svg {
   flex-shrink: 0;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .active,
 .active:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: rgba(163, 230, 53, 0.14); /* --accent, faint */
+  color: var(--accent);
 }
 
 .outlet {
