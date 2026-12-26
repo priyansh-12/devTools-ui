@@ -33,7 +33,7 @@ const RequestConfigTabs = ({ form, update, setForm }) =>{
           className={activeTab === "headers" ? style.on : ""}
           onClick={() => setActiveTab("headers")}
         >
-          Headers
+          Request headers
         </button>
 
         <button
