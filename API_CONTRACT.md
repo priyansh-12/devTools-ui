@@ -198,6 +198,7 @@ The dummy values live in `src/dummy/dashboardDummy.js`; search the code for `Dum
 
 | Where | What | Needs |
 | --- | --- | --- |
+| ER diagrams page (`/erdiagram`) | the diagram list and both tiles | `GET /er-diagrams?userId={id}` (path not agreed): `[{ id, name, projectId, projectName, tables, relations, database, createdAt, updatedAt }]` |
 | API form, "Linked table" | the `orders` chip | ER tables (ER Editor not built yet) |
 
 The other dashboard numbers are real: Projects (project list), Configured APIs and Running now

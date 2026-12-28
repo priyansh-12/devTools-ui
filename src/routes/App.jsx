@@ -6,6 +6,7 @@ import ApiRunner from '../pages/ApiRunner/ApiRunner'
 import ApiList from '../pages/ApiList/ApiList'
 import RunHistory from '../pages/RunHistory/RunHistory'
 import SignUpPage from '../pages/signup/SignUpPage'
+import ErDiagramList from '../pages/ErDiagrams/ErDiagramList'
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
         {/* Dashboard and other pages with sidebar */}
         <Route element={<MainLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/erdiagram" element={<ErDiagramList />} />
           <Route path="/apirunner" element={<ApiList />} />
           <Route path="/apirunner/new" element={<ApiRunner />} />
           <Route path="/apirunner/:apiId" element={<ApiRunner />} />
