@@ -1,10 +1,21 @@
 import { useEffect, useRef } from "react";
 import { LuPlus, LuTrash2, LuX } from "react-icons/lu";
-import { COLUMN_TYPES, FLAGS, nameProblem, newColumn } from "./tableModel";
+import { COLUMN_TYPES, FLAGS, ON_DELETE, endLabel, isOneToOne, nameProblem, newColumn } from "./tableModel";
 import styles from "./erEditor.module.css";
 
 // Right panel: the selected table's name and columns.
-const TableInspector = ({ table, otherTableNames, onChange, onDelete, onClose, focusName }) => {
+const TableInspector = ({
+  table,
+  otherTableNames,
+  nodes,
+  relations,
+  onChange,
+  onDelete,
+  onClose,
+  onChangeRelation,
+  onDeleteRelation,
+  focusName,
+}) => {
   const { name, columns } = table.data;
   const focusColumnId = useRef(null); // column to focus after it renders
   const nameRef = useRef(null);
@@ -23,6 +34,8 @@ const TableInspector = ({ table, otherTableNames, onChange, onDelete, onClose, f
   }, [columns]);
 
   const tableProblem = nameProblem(name, otherTableNames, "table");
+  const columnName = (columnId) => columns.find((c) => c.id === columnId)?.name || "?";
+  const outgoingOf = (columnId) => relations.find((r) => r.fromTable === table.id && r.fromColumn === columnId);
 
   const setColumns = (next) => onChange({ columns: next });
   const updateColumn = (id, patch) =>
@@ -131,11 +144,65 @@ const TableInspector = ({ table, otherTableNames, onChange, onDelete, onClose, f
                   </button>
                 ))}
               </div>
+              {outgoingOf(column.id) && (
+                <span className={styles.fkChip}>
+                  → {endLabel(nodes, outgoingOf(column.id).toTable, outgoingOf(column.id).toColumn)}
+                </span>
+              )}
             </div>
           );
         })}
         {columns.length === 0 && <p className={styles.muted}>No columns yet. Add one with "+ Column".</p>}
       </div>
+
+      <section className={styles.relations} aria-label="Relationships">
+        <h3>
+          Relationships <span className={styles.count}>{relations.length}</span>
+        </h3>
+        {relations.map((r) => {
+          const outgoing = r.fromTable === table.id;
+          const title = outgoing
+            ? `${columnName(r.fromColumn)} → ${endLabel(nodes, r.toTable, r.toColumn)}`
+            : `${endLabel(nodes, r.fromTable, r.fromColumn)} → ${columnName(r.toColumn)}`;
+          return (
+            <div key={r.id} className={styles.relationCard}>
+              <div className={styles.relationTitle}>
+                <span>{title}</span>
+                <button
+                  type="button"
+                  className={styles.iconButton}
+                  onClick={() => onDeleteRelation(r.id)}
+                  aria-label={`Remove relationship ${title}`}
+                >
+                  <LuTrash2 />
+                </button>
+              </div>
+              <div className={styles.relationMeta}>
+                <span className={styles.cardinality}>{isOneToOne(r, nodes) ? "One to one" : "Many to one"}</span>
+                <label className={styles.onDelete}>
+                  On delete
+                  <select
+                    className="input"
+                    value={r.onDelete}
+                    onChange={(event) => onChangeRelation(r.id, { onDelete: event.target.value })}
+                  >
+                    {ON_DELETE.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+            </div>
+          );
+        })}
+        {relations.length === 0 && (
+          <p className={styles.muted}>
+            Drag from the dot beside a column to a column of another table, e.g. orders.user_id → users.id.
+          </p>
+        )}
+      </section>
 
       <button type="button" className={styles.deleteTable} onClick={onDelete}>
         <LuTrash2 aria-hidden="true" /> Delete table

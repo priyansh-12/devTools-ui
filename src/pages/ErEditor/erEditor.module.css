@@ -113,7 +113,6 @@
 
 .tableCard {
   width: 230px;
-  overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   background: var(--card);
@@ -131,6 +130,7 @@
   align-items: center;
   gap: 8px;
   padding: 9px 12px;
+  border-radius: 9px 9px 0 0; /* the card doesn't clip, so its dots can sit on the edge */
   border-bottom: 1px solid var(--line);
   background: var(--code);
 }
@@ -164,6 +164,7 @@
 }
 
 .columnRow {
+  position: relative; /* anchors the connection dots */
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: center;
@@ -194,7 +195,23 @@
 }
 
 .badgePK { background: var(--as); color: var(--at); }
+.badgeFK { background: var(--bs); color: var(--bt); }
 .badgeUQ { background: var(--track); color: var(--muted); }
+
+/* Connection dots: hidden until the card is hovered, selected, or a link is being drawn. */
+.handle {
+  width: 8px !important;
+  height: 8px !important;
+  border: 1.5px solid var(--card) !important;
+  background: var(--accent-text) !important;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.tableCard:hover .handle,
+.tableCardOn .handle {
+  opacity: 1;
+}
 
 .noColumns {
   padding: 8px 12px;
@@ -369,6 +386,78 @@
 .muted {
   color: var(--muted);
   font-size: 13px;
+}
+
+.fkChip {
+  align-self: flex-end;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bs);
+  color: var(--bt);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.relations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.relations h3 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.relationCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.relationTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.relationMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cardinality {
+  color: var(--bt);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.onDelete {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.onDelete select {
+  width: auto;
+  padding: 5px 8px;
+  background: var(--card);
+  font-size: 12.5px;
+  cursor: pointer;
 }
 
 .deleteTable {

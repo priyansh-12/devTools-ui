@@ -99,3 +99,46 @@ export const freeSpot = (center, nodes, newColumnCount = 1) => {
   }
   return start;
 };
+
+// ---------- Relationships ----------
+// A relationship: { id, fromTable, fromColumn, toTable, toColumn, onDelete }.
+// "from" is the foreign key column (the "many" side), "to" is the column it points at (usually a PK).
+
+export const ON_DELETE = [
+  { value: "RESTRICT", label: "Restrict" },
+  { value: "CASCADE", label: "Cascade" },
+  { value: "SET NULL", label: "Set null" },
+  { value: "NO ACTION", label: "No action" },
+];
+
+// Handle ids on a column row: "<columnId>:l" (left dot) and "<columnId>:r" (right dot).
+export const handleId = (columnId, side) => `${columnId}:${side}`;
+export const columnOfHandle = (handle) => String(handle ?? "").split(":")[0];
+
+const findColumn = (nodes, tableId, columnId) =>
+  nodes.find((n) => n.id === tableId)?.data.columns.find((c) => c.id === columnId);
+
+// Turns a drag between two column dots into a relationship. Dragging from a primary key to a
+// non-key column is flipped, so the foreign key is always the "from" side.
+export const relationFromConnection = (connection, nodes) => {
+  let from = { table: connection.source, column: columnOfHandle(connection.sourceHandle) };
+  let to = { table: connection.target, column: columnOfHandle(connection.targetHandle) };
+  const fromCol = findColumn(nodes, from.table, from.column);
+  const toCol = findColumn(nodes, to.table, to.column);
+  if (!fromCol || !toCol) return null;
+  if (fromCol.pk && !toCol.pk) [from, to] = [to, from];
+  return { id: newId("r"), fromTable: from.table, fromColumn: from.column, toTable: to.table, toColumn: to.column, onDelete: "RESTRICT" };
+};
+
+// One-to-one when the foreign key column is unique (or the primary key); otherwise many-to-one.
+export const isOneToOne = (relation, nodes) => {
+  const column = findColumn(nodes, relation.fromTable, relation.fromColumn);
+  return Boolean(column?.unique || column?.pk);
+};
+
+// "orders.id" style label for one end of a relationship.
+export const endLabel = (nodes, tableId, columnId) => {
+  const table = nodes.find((n) => n.id === tableId);
+  const column = table?.data.columns.find((c) => c.id === columnId);
+  return `${table?.data.name || "?"}.${column?.name || "?"}`;
+};
