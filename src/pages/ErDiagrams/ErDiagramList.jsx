@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FiPlus, FiSearch } from "react-icons/fi";
 import { LuWorkflow } from "react-icons/lu";
 import { useToast } from "../../components/Toast/toastContext";
@@ -13,6 +14,8 @@ const TONES = ["lime", "blue", "amber"];
 // /erdiagram: every ER diagram of the user, grouped by project.
 const ErDiagramList = () => {
   const toast = useToast();
+  const navigate = useNavigate();
+  const createDiagram = () => navigate("/erdiagram/new");
   // TODO: load from the backend once the endpoint exists.
   const [diagrams] = useState(dummyErDiagrams);
   const [search, setSearch] = useState("");
@@ -41,8 +44,8 @@ const ErDiagramList = () => {
   const tables = diagrams.reduce((sum, d) => sum + (d.tables ?? 0), 0);
   const relations = diagrams.reduce((sum, d) => sum + (d.relations ?? 0), 0);
 
-  // The editor isn't built yet.
-  const comingSoon = () => toast.info("The ER editor is coming next", "Diagrams can't be opened or created yet.");
+  // Saved diagrams can't be opened until the backend stores them.
+  const comingSoon = () => toast.info("Opening saved diagrams comes next", "For now, use Create ER diagram to draw a new one.");
 
   return (
     <div className={styles.page}>
@@ -51,7 +54,7 @@ const ErDiagramList = () => {
           <h1 className={styles.title}>ER diagrams</h1>
           <p className={styles.subtitle}>Every database plan you've drawn, grouped by project.</p>
         </div>
-        <button type="button" className="btn btn-primary" onClick={comingSoon}>
+        <button type="button" className="btn btn-primary" onClick={createDiagram}>
           <FiPlus aria-hidden="true" /> Create ER diagram
         </button>
       </header>
@@ -170,7 +173,7 @@ const ErDiagramList = () => {
         {diagrams.length === 0 && (
           <div className={styles.empty}>
             <p>No ER diagrams yet.</p>
-            <button type="button" className="btn btn-primary" onClick={comingSoon}>
+            <button type="button" className="btn btn-primary" onClick={createDiagram}>
               <FiPlus aria-hidden="true" /> Create your first diagram
             </button>
           </div>
